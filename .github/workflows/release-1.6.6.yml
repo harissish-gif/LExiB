@@ -1,0 +1,271 @@
+name: Publish LexiB 1.6.6
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-1.6.6.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lexib-public-release-1.6.6
+  cancel-in-progress: false
+
+env:
+  SOURCE_COMMIT: 4a79200b327710d7a17818b1211be16c3903bf5a4b15cf30e5d06c704a5328d3
+  SOURCE_BLOB_SHA: beb43b4f80a962636377104f2baa179e28ea4b8653d53254a6be0ebf81cda347
+  SOURCE_SHA256: a5c72a4d86ec1d6c03bc2b37c4cf29eecc13d8eddbe44f19d6e7061d7febf32f
+  SOURCE_BYTES: '431952'
+  EXE_SHA256: e5aeeab4390ac536ace1a4e48e8bf71e5faf20bd3bdff07e7e02023d197ad8ee
+
+jobs:
+  build:
+    if: github.repository == 'harissish-gif/LExiB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: ''
+      CGO_ENABLED: '0'
+    steps:
+      - name: Select the original Go compiler
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.23.2'
+          cache: false
+
+      - name: Recover and verify the original source archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, pathlib, stat, urllib.request, zipfile
+          root = pathlib.Path.cwd()
+          def api(path):
+              request = urllib.request.Request(
+                  "https://api.github.com/repos/harissish-gif/LExiB/" + path,
+                  headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                           "Accept": "application/vnd.github+json",
+                           "User-Agent": "LexiB-1.6.6-release"})
+              with urllib.request.urlopen(request, timeout=60) as response:
+                  return json.load(response)
+          source_commit = os.environ["SOURCE_COMMIT"]
+          commit = api("git/commits/" + source_commit)
+          if commit.get("sha") != source_commit:
+              raise SystemExit("Source commit identity check failed")
+          tree = api("git/trees/" + commit["tree"]["sha"] + "?recursive=1")
+          if tree.get("truncated"):
+              raise SystemExit("Cannot verify a truncated source tree")
+          paths = {entry["path"]: entry for entry in tree["tree"]}
+          document = api("git/blobs/" + os.environ["SOURCE_BLOB_SHA"])
+          if document.get("sha") != os.environ["SOURCE_BLOB_SHA"]:
+              raise SystemExit("Source blob identity check failed")
+          if document.get("encoding") != "base64":
+              raise SystemExit("Unexpected Git blob encoding")
+          raw = base64.b64decode(document["content"])
+          if len(raw) != int(os.environ["SOURCE_BYTES"]) or hashlib.sha256(raw).hexdigest() != os.environ["SOURCE_SHA256"]:
+              raise SystemExit("Original source archive integrity check failed")
+          output = root / "dist"
+          output.mkdir()
+          (output / "LexiB-Source-1.6.6-English.zip").write_bytes(raw)
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              members = archive.infolist()
+              if len(members) != 105 or len({m.filename for m in members}) != 105:
+                  raise SystemExit("Unexpected source inventory")
+              for member in members:
+                  name = pathlib.PurePosixPath(member.filename)
+                  if (name.is_absolute() or ".." in name.parts or "\\" in member.filename
+                          or len(name.parts) < 2 or name.parts[0] != "LexiB"
+                          or member.is_dir() or stat.S_ISLNK(member.external_attr >> 16)):
+                      raise SystemExit("Unexpected source archive path")
+                  relative = pathlib.Path(*name.parts[1:])
+                  data = archive.read(member)
+                  entry = paths.get(relative.as_posix(), {})
+                  if entry.get("type") != "blob" or entry.get("mode") not in {"100644", "100755"}:
+                      raise SystemExit("Unexpected committed source file: " + str(relative))
+                  payload = ("blob " + str(len(data))).encode() + b"\0" + data
+                  digest = (hashlib.sha256(payload) if len(source_commit) == 64 else hashlib.sha1(payload)).hexdigest()
+                  if digest != entry.get("sha"):
+                      raise SystemExit("Committed source differs from release ZIP: " + str(relative))
+                  target = root / "frozen-source" / "LexiB" / relative
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(data)
+          print("Verified source commit, source ZIP and all 105 application files")
+          PY
+
+      - name: Recover the four unchanged public dictionary packages
+        working-directory: frozen-source/LexiB
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/LexiB-1.6.5-English.exe" \
+            "https://github.com/harissish-gif/LExiB/releases/download/v1.6.5/LexiB-1.6.5-English.exe"
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "LexiB-1.6.5-English.exe"
+          if hashlib.sha256(path.read_bytes()).hexdigest() != "adce20066eaadb0976e380875f7199b38b4321c3cc453b42b41b972ba9faca73":
+              raise SystemExit("Published 1.6.5 executable integrity check failed")
+          PY
+          python3 tools/extract_local_data.py "$RUNNER_TEMP/LexiB-1.6.5-English.exe"
+
+      - name: Check the frozen source
+        working-directory: frozen-source/LexiB
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(go env GOVERSION)" = go1.23.2
+          go test ./...
+          go vet ./...
+          node --check web/app.js
+
+      - name: Reproduce the verified Windows executable
+        working-directory: frozen-source/LexiB
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          GOAMD64: v1
+        shell: bash
+        run: |
+          set -euo pipefail
+          go build -tags bundleddata -buildvcs=false -trimpath \
+            -ldflags '-s -w -H windowsgui' \
+            -o "$GITHUB_WORKSPACE/dist/LexiB-1.6.6-English.exe" .
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          path = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "dist/LexiB-1.6.6-English.exe"
+          if path.stat().st_size != 40259584 or hashlib.sha256(path.read_bytes()).hexdigest() != os.environ["EXE_SHA256"]:
+              raise SystemExit("Rebuilt EXE differs from the verified release; publication stopped")
+          print("Rebuilt Windows executable matches the verified release byte-for-byte")
+          PY
+
+      - name: Prepare release checksums and description
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib
+          output = pathlib.Path("dist")
+          names = ["LexiB-1.6.6-English.exe", "LexiB-Source-1.6.6-English.zip"]
+          (output / "SHA256SUMS").write_text("".join(
+              hashlib.sha256((output / name).read_bytes()).hexdigest() + "  " + name + "\n"
+              for name in names), encoding="utf-8")
+          notes = """This release applies the revised phonetic inventory and spelling rules in **LexiB_Complete 1.6.6** to the English public edition.
+
+          ## What changed
+
+          - Ordinary a-quality signs permit **a, ā, ai**; their former single-sign **au** alternative is removed.
+          - Ordinary e-quality signs permit **e, ē, ei**; their former single-sign **eu** alternative is removed.
+          - Unwritten final position Y permits **∅, r, n, s, ns, ks, ps, kʷs**. Each listed cluster is one terminal alternative; **kʷ** remains distinct from k followed by a w glide.
+          - Dedicated **a₄ (au)**, explicitly written vowel sequences, and **o, ō, oi, ou** remain available. The separate written-final-stop rule retains its auxiliary-vowel condition.
+          - Rule help, diagrams, bibliography and version metadata reflect the revised inventory.
+          - Retrieval normalization avoids repeated equivalent states, resolving a slowdown on long glide-containing inputs while preserving its keys and search-limit behavior.
+
+          ## Source layout and retained features
+
+          The source directories have been restored after the flattened 1.6.5 upload. Engine code, browser assets, tools, documentation, attribution files and CI occupy their intended folders.
+
+          LexiB retains algorithm steps 1–3, LSJ, precomputed Morpheus, Hesychius, lemma grouping, morphological screening, parts-of-speech filters, known-position single-gap restoration, counters, diagrams and exports. The public edition contains **no Beekes dataset or PDF**. Historical reconstruction and automatic contextual semantic analysis remain future stages.
+
+          The standalone EXE includes the four public dictionary packages. Source users can prepare or extract them using the README instructions.
+
+          ## Verification
+
+          The unit suite and go vet passed. Real-dictionary API verification passed **30,667 assertions across 90 requests**, including all **73 single-gap completions**.
+
+          This publication reproduces the previously verified Windows executable and verifies the 105-file source ZIP against the published source commit. The source CI workflow supports this repository's SHA-256 Git object format. Both release asset hashes are checked before publication. The Windows x64 executable was cross-compiled; runtime checks used the corresponding Linux build. **Native Windows execution was not available.**
+          """
+          (output / "release-notes.md").write_text(notes, encoding="utf-8")
+          PY
+
+      - name: Transfer verified files to the publication job
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lexib-1.6.6-verified
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: github.repository == 'harissish-gif/LExiB' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download this run's verified files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: lexib-1.6.6-verified
+          path: dist
+
+      - name: Verify the publication payload
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          output = pathlib.Path("dist")
+          expected = {
+              "LexiB-1.6.6-English.exe": os.environ["EXE_SHA256"],
+              "LexiB-Source-1.6.6-English.zip": os.environ["SOURCE_SHA256"],
+          }
+          if {p.name for p in output.iterdir()} != set(expected) | {"SHA256SUMS", "release-notes.md"}:
+              raise SystemExit("Unexpected publication payload")
+          for name, digest in expected.items():
+              if hashlib.sha256((output / name).read_bytes()).hexdigest() != digest:
+                  raise SystemExit("Publication payload integrity failure: " + name)
+          checksums = "".join(digest + "  " + name + "\n" for name, digest in expected.items())
+          if (output / "SHA256SUMS").read_text() != checksums:
+              raise SystemExit("Checksum file does not describe the verified assets")
+          PY
+
+      - name: Create only the new v1.6.6 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view v1.6.6 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v1.6.6 already exists; refusing to change it."
+            exit 1
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.6.6" >/dev/null 2>&1; then
+            echo "The v1.6.6 tag already exists; refusing to reuse or move it."
+            exit 1
+          fi
+          gh release create v1.6.6 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SOURCE_COMMIT" \
+            --title "LexiB 1.6.6 — English Public Edition" \
+            --notes-file dist/release-notes.md \
+            --draft \
+            dist/LexiB-1.6.6-English.exe \
+            dist/LexiB-Source-1.6.6-English.zip \
+            dist/SHA256SUMS
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/lexib-draft-releases.json"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          releases = json.loads((pathlib.Path(os.environ["RUNNER_TEMP"]) / "lexib-draft-releases.json").read_text())
+          candidates = [release for release in releases if release["tag_name"] == "v1.6.6"]
+          if len(candidates) != 1 or not candidates[0]["draft"]:
+              raise SystemExit("Unexpected release state")
+          release = candidates[0]
+          if release["target_commitish"] != os.environ["SOURCE_COMMIT"]:
+              raise SystemExit("Release target differs from the verified source revision")
+          assets = release["assets"]
+          names = {"LexiB-1.6.6-English.exe", "LexiB-Source-1.6.6-English.zip", "SHA256SUMS"}
+          if len(assets) != 3 or {a["name"] for a in assets} != names:
+              raise SystemExit("Draft release has an unexpected asset inventory")
+          for asset in assets:
+              data = (pathlib.Path("dist") / asset["name"]).read_bytes()
+              if (asset["size"] != len(data) or asset["state"] != "uploaded"
+                      or asset.get("digest") != "sha256:" + hashlib.sha256(data).hexdigest()):
+                  raise SystemExit("Uploaded asset integrity failure: " + asset["name"])
+          print("Verified all three uploaded draft assets")
+          PY
+          gh release edit v1.6.6 --repo "$GITHUB_REPOSITORY" --draft=false --latest
