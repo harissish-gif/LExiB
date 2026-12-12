@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c39">
+  <title>LexiB · Linear B Analysis</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#analyzer" aria-label="LexiB — home">
+      <span class="brand-mark" aria-hidden="true">𐀴</span>
+      <span><strong>LexiB <span id="app-version" class="app-version"></span></strong><small>Linear B Analysis</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="offline-status"><span aria-hidden="true"></span>Local mode</span>
+      <button class="button ghost compact" id="quit-button" type="button" title="Close application">Exit <span aria-hidden="true">×</span></button>
+    </div>
+  </header>
+
+  <main class="shell" id="workspace">
+    <h1 class="sr-only">LexiB — Linear B Analysis</h1>
+
+    <nav class="tabbar" role="tablist" aria-label="Application sections">
+      <button id="tab-analyzer" class="tab active" role="tab" type="button" aria-selected="true" aria-controls="panel-analyzer" data-tab="analyzer"><span class="tab-index">01</span> Analyzer</button>
+      <button id="tab-syllabary" class="tab" role="tab" type="button" aria-selected="false" aria-controls="panel-syllabary" data-tab="syllabary" tabindex="-1"><span class="tab-index">02</span> Syllabary</button>
+      <button id="tab-lexicons" class="tab" role="tab" type="button" aria-selected="false" aria-controls="panel-lexicons" data-tab="lexicons" tabindex="-1"><span class="tab-index">03</span> Dictionaries</button>
+      <button id="tab-rules" class="tab" role="tab" type="button" aria-selected="false" aria-controls="panel-rules" data-tab="rules" tabindex="-1"><span class="tab-index">04</span> Rules &amp; sources</button>
+    </nav>
+
+    <div id="startup-message" class="notice startup-notice" role="status"><span id="startup-spinner" class="spinner" aria-hidden="true"></span><span id="startup-text">Preparing dictionaries… You can enter text or explore the syllabary.</span></div>
+    <div id="connection-message" class="notice" role="status" hidden></div>
+
+    <section id="panel-analyzer" class="panel" role="tabpanel" aria-labelledby="tab-analyzer">
+      <div class="workflow" aria-label="Analysis workflow">
+        <div><span class="step-number">1</span><span><strong>Sign recognition</strong><small>Signs → Latin transliteration</small></span></div>
+        <span class="workflow-arrow" aria-hidden="true">→</span>
+        <div><span class="step-number">2</span><span><strong>Phonetic exploration</strong><small>Rule-based alternatives</small></span></div>
+        <span class="workflow-arrow" aria-hidden="true">→</span>
+        <div><span class="step-number">3</span><span><strong>Lexical comparison</strong><small>Greek forms &amp; lemmas</small></span></div>
+      </div>
+
+      <form id="analyze-form" class="input-card">
+        <div class="card-heading"><label for="text-input">Text to analyze</label><span class="muted small">Unicode signs, numbers or Latin transliteration</span></div>
+        <textarea id="text-input" name="input" rows="3" spellcheck="false" autocomplete="off" placeholder="ti-ri-po&#10;𐀴-𐀪-𐀡&#10;*37-*53-*11" aria-describedby="input-help"></textarea>
+        <div class="input-bottom">
+          <p id="input-help">Separate signs with hyphens and words with a space, comma or line break.</p>
+          <button type="button" id="import-button" class="text-button">Import .txt</button>
+          <input type="file" id="import-file" accept=".txt,text/plain" hidden>
+        </div>
+        <div class="examples"><span>Try</span><button type="button" data-example="ti-ri-po">ti-ri-po</button><button type="button" data-example="ka-ko">ka-ko</button><button type="button" data-example="po-me">po-me</button><button type="button" data-example="re-u-ko">re-u-ko</button><button type="button" data-example="*47">*47 <span class="muted">unknown</span></button></div>
+        <div class="missing-sign-control"><label for="missing-sign-input">One missing written sign</label><select id="missing-sign-input" aria-describedby="missing-sign-help missing-sign-detected"><option value="none" selected>Normal analysis</option><option value="known">One sign missing at a known position (?)</option></select><p id="missing-sign-help">Enter an isolated <code>?</code> at the known position, between hyphens, at the beginning or end: <code>a-?-ta</code>, <code>?-mo-ta</code>, <code>a-mo-?</code>. An isolated <code>?</code> is detected automatically even in normal analysis. Exactly one sign is restored only at the specified position. <code>ka?</code> remains an uncertain reading and does not indicate a gap.</p><p id="missing-sign-detected" class="missing-sign-detected" role="status" hidden></p><div class="recovery-examples"><span>Gap examples</span><button type="button" data-example="a-?-ta" data-missing-sign-mode="known">a-?-ta</button><button type="button" data-example="?-mo-ta" data-missing-sign-mode="known">?-mo-ta</button><button type="button" data-example="a-mo-?" data-missing-sign-mode="known">a-mo-?</button></div></div>
+        <div class="part-of-speech-control"><label for="pos-input">Parts of speech</label><select id="pos-input" aria-describedby="pos-help"><option value="nominal">Nouns and adjectives</option><option value="verb">Verbs</option><option value="both">Nouns, adjectives and verbs</option><option value="adverb">Adverbs</option><option value="conjunction">Conjunctions</option><option value="preposition">Prepositions</option><option value="all_supported">All of the above</option><option value="all" selected>No filter — all records</option></select><span>Scope of lexical comparison</span><p id="pos-help">The default “No filter” includes unclassified records. Available unclassified Hesychius records appear here or in the separate Dictionaries tab. Other filters select documented parts of speech; “All of the above” combines these categories. Participles and infinitives are included under verbs.</p></div>
+        <div class="analyze-actions">
+          <details class="options"><summary>Analysis options</summary><div class="option-list"><label><input id="experimental-input" type="checkbox"><span>Test hypothetical sign values<small>Uncertain readings are marked.</small></span></label><label><input id="clitics-input" type="checkbox" checked><span>Check clitics<small>Explore the written word as a group.</small></span></label><label class="limit-option" for="limit-input">Lemmas per page <select id="limit-input"><option value="20">20</option><option value="50">50</option><option value="100" selected>100</option><option value="500">500</option></select></label></div></details>
+          <div class="primary-actions"><span class="shortcut">Ctrl + Enter</span><button class="button secondary" id="cancel-analysis" type="button" hidden>Cancel</button><button class="button primary" id="analyze-button" type="submit" disabled><span id="analyze-label">Preparing…</span><span id="analyze-arrow" aria-hidden="true">⋯</span></button></div>
+        </div>
+      </form>
+
+      <div id="analysis-error" class="notice error" role="alert" hidden></div>
+      <div id="analysis-status" class="notice" role="status" hidden></div>
+
+      <section class="results-area" aria-labelledby="results-title">
+        <div class="results-heading"><div><p class="eyebrow">WORKSPACE</p><h2 id="results-title">Analysis results</h2></div><div class="export-actions"><span class="muted small" id="result-summary"></span><button type="button" id="export-csv" class="button secondary compact" disabled>Complete CSV</button><button type="button" id="export-json" class="button secondary compact" disabled>Complete JSON</button></div></div>
+        <p id="export-status" class="notice export-status" role="status" hidden></p>
+        <p id="analysis-scope" class="analysis-scope" hidden></p>
+        <div id="analysis-warnings"></div>
+        <div id="results" aria-live="polite">
+          <div class="empty-state"><div class="empty-glyphs" aria-hidden="true">𐀴 <span>𐀪</span> 𐀡</div><p>Enter a word or select an example.<br>Each result includes its supporting rules.</p><span class="subtle-label">Lexical matching is a starting point for research.</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="panel-syllabary" class="panel" role="tabpanel" aria-labelledby="tab-syllabary" hidden>
+      <div class="section-heading"><div><p class="eyebrow">THE WRITING SYSTEM</p><h2>Linear B syllabary</h2><p>Select a sign to add it to the analyzer input.</p></div><label class="search-field"><span class="sr-only">Find a sign</span><input id="sign-search" type="search" placeholder="Sign, e.g. ra or *25" autocomplete="off"></label></div>
+      <div class="legend"><span><i class="legend-dot basic"></i>Basic</span><span><i class="legend-dot additional"></i>Additional</span><span><i class="legend-dot uncertain"></i>Hypothetical / untranscribed</span><span class="muted">Conventional transliteration does not guarantee a unique phonetic value.</span></div>
+      <div id="syllabary-content" class="sign-grid" aria-live="polite"><p class="muted">Loading syllabary…</p></div>
+      <div id="syllabary-selected" class="selection-bar" hidden><span>Analyzer input: <strong id="selected-transcription"></strong></span><button type="button" class="button primary compact" data-go="analyzer">Go to analyzer →</button></div>
+    </section>
+
+    <section id="panel-lexicons" class="panel" role="tabpanel" aria-labelledby="tab-lexicons" hidden>
+      <div class="section-heading"><div><p class="eyebrow">LOCAL DATA</p><h2>Dictionaries on your computer</h2><p>Look up a Greek lemma or inflected form directly.</p></div><span class="offline-pill">Available offline</span></div>
+      <div class="lexicon-stats"><article class="stat-card"><span class="stat-label">LSJ</span><strong id="lsj-count">—</strong><p>Lemmas with dictionary text</p></article><article class="stat-card"><span class="stat-label">MORPHEUS</span><strong id="morpheus-count">—</strong><p>Distinct Greek forms</p><p id="morpheus-detail" class="small"></p></article><article class="stat-card"><span class="stat-label">HESYCHIUS</span><strong id="hesychius-count">—</strong><p>Additional lemmas beyond LSJ</p><p id="hesychius-detail" class="small"></p></article><article class="stat-card note-card"><span class="stat-label">THREE COMPLEMENTARY SOURCES</span><p>LSJ supplies dictionary entries. Precomputed Morpheus analyses connect inflected forms with lemmas and grammar. Hesychius adds the Glossai (Γλώσσαι), with Greek glosses and separate provenance.</p><p id="hesychius-priority">LSJ priority: when a Hesychius headword already occurs in LSJ, its Hesychius record is excluded from analysis, dictionary search and exports.</p><p id="hesychius-edition"></p><p>The grammatical category is not inferred from the gloss. Available unclassified records enter the analyzer with “No filter” and remain available in dictionary search.</p></article></div>
+      <form id="dictionary-form" class="dictionary-search"><label for="dictionary-input" class="sr-only">Lemma or inflected form</label><input id="dictionary-input" type="search" placeholder="Search, e.g. ποιμήν or λευκός" autocomplete="off" spellcheck="false"><button type="submit" id="dictionary-button" class="button primary" disabled>Search <span aria-hidden="true">→</span></button></form>
+      <div id="dictionary-error" class="notice error" role="alert" hidden></div>
+      <div id="dictionary-results" aria-live="polite"><div class="empty-state small-empty"><h3>Search for a Greek word.</h3><p>Results will appear here, linked to available dictionary entries.</p></div></div>
+    </section>
+
+    <section id="panel-rules" class="panel" role="tabpanel" aria-labelledby="tab-rules" hidden>
+      <div class="section-heading"><div><p class="eyebrow">TRANSPARENT METHOD</p><h2>Rules &amp; sources</h2><p>The rules in LB-rules.docx and LB-phonetic-transcriptions(1).docx are organized into the same nine groups in the application.</p></div></div>
+      <div class="method-note"><span class="note-symbol" aria-hidden="true">i</span><div><h3>What a result means</h3><p>A compatible lexical form indicates that its spelling can be explained by the implemented rules. Choosing the historically correct reading requires further linguistic and contextual analysis. The accents of lexical forms come from the dictionaries.</p><p>The check covers regular and explicitly implemented alternative spellings. It is not an exhaustive linguistic reconstruction.</p></div></div>
+      <div id="rules-list" class="rules-list"></div>
+      <div class="sources-layout"><section class="sources-card"><h3>Dictionary provenance</h3><div id="data-sources"><p class="muted">Loading source information…</p></div><p class="muted small" id="data-version"></p></section><section class="sources-card"><h3>Licenses and attribution</h3><p>Software: MIT. Dictionary data retain their separate licenses. Full notices, source provenance and data-extraction instructions are included.</p><a href="/licenses/index.html" target="_blank" rel="noopener noreferrer">Open licenses and data notices</a><p class="muted small">Public edition: LSJ, Morpheus and Hesychius; no proprietary etymological data.</p></section></div>
+    </section>
+
+    <footer class="footer"><span>LexiB</span><span>LSJ · Morpheus · Hesychius <span class="footer-divider">/</span> Data remain on your computer.</span><span class="footer-copyright">© 2026 Haralampos V. Harissis</span></footer>
+  </main>
+
+  <dialog id="entry-dialog" class="entry-dialog" aria-labelledby="entry-title"><div class="dialog-heading"><div><p id="entry-source" class="eyebrow">DICTIONARY ENTRY</p><h2 id="entry-title">Lemma</h2></div><button id="close-dialog" type="button" class="dialog-close" aria-label="Close entry">×</button></div><div id="entry-attribution" class="entry-attribution" hidden><p id="entry-reference" hidden></p><a id="entry-source-link" target="_blank" rel="noopener noreferrer" hidden>View source</a></div><div id="entry-content" class="entry-content"></div><div class="dialog-footer"><span class="muted small">The entry is displayed from local data.</span><button type="button" id="close-dialog-bottom" class="button secondary compact">Close</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

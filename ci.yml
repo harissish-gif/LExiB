@@ -1,0 +1,14 @@
+name: LexiB CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+      - run: go test ./...
+      - run: go vet ./...
+      - run: node --check web/app.js
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o LexiB.exe .

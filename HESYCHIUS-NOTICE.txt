@@ -1,0 +1,44 @@
+HESYCHIUS OF ALEXANDRIA — GREEK WIKISOURCE TRANSCRIPTION
+
+Source work: Γλώσσαι (Γλῶσσαι), attributed to Hesychius of Alexandria.
+Digital transcription: Greek Wikisource and its contributors.
+Source index:
+https://el.wikisource.org/w/index.php?title=%CE%93%CE%BB%CF%8E%CF%83%CF%83%CE%B1%CE%B9&oldid=162658
+
+The 24 letter pages are redistributed and adapted under Creative Commons
+Attribution-ShareAlike 4.0 International, as stated by the source publication:
+https://creativecommons.org/licenses/by-sa/4.0/
+The complete license is included in THIRD_PARTY/LSJ-CC-BY-SA-4.0.md.
+The ancient underlying text and any public-domain material retain their status.
+The application's separate MIT code license does not relicense this dataset.
+
+Attribution: Hesychius of Alexandria; Greek Wikisource contributors. Every
+entry links to the exact source-page revision. Contributor histories are
+available through the History link on each source page. Full revision IDs,
+timestamps, original and stable URLs, source hashes and per-letter counts
+are recorded in data/hesychius-provenance.json (hesychius-provenance.json in
+the portable Windows package).
+
+Changes made for this application:
+- Converted the explicit definition-list headers and definitions into JSON.
+- Retained one entry and one supplied form per explicit source header.
+- Removed at most one fully enclosing angle wrapper from a headword.
+- Removed wiki definition-list colon markers and category navigation only.
+- Preserved other editorial signs, spelling, uncertainty, phrases, duplicate
+  records, internal angle brackets and the complete text of definitions.
+- Kept source entries lacking a definition without inventing a gloss.
+- Added stable namespaced IDs, source references and provenance metadata.
+- Did not infer headwords or parts of speech from definitions, correct
+  uncertain spellings, split phrases, or generate unattested forms.
+
+This is the specified community transcription, not a claim to reproduce a
+particular printed critical edition. Coverage means all explicit headers
+in the 24 pinned source pages. It is not a certification of completeness
+or correctness against every historical edition or manuscript. Ambiguous
+or editorially marked heads can remain available for dictionary lookup
+without being used for phonetic comparison.
+
+Reproduction: tools/build_hesychius.py --download fetches precisely the
+pinned revisions and verifies their UTF-8 SHA-256 digests before conversion.
+Use --sources PATH to reuse the raw .wiki files. Generated dictionary and
+provenance files are data adaptations under CC BY-SA 4.0.

@@ -1,0 +1,134 @@
+{
+  "002d1ee64c071b71eec4975f9ef2f462a47ebf35916569481313c45c5a7bb74b": {
+    "bytes": 78202880,
+    "blocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 17076896,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4201760,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4529472,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4973024,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ]
+  },
+  "c4a30b9d4cdd68a6b9a543be56d7baa56eb46073037a43488d82e7a748c7ba3b": {
+    "bytes": 78179328,
+    "blocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 17045472,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4170336,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4498048,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4941600,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ]
+  },
+  "c404db18f20b435730c6312b2c9980adfc007a8c78a08adbc808b50fa91a9be2": {
+    "bytes": 40258048,
+    "blocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 9368416,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4219264,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4546976,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4990528,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ]
+  },
+  "adce20066eaadb0976e380875f7199b38b4321c3cc453b42b41b972ba9faca73": {
+    "bytes": 40257024,
+    "blocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 9367744,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4218592,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4546304,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4989856,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ]
+  }
+}

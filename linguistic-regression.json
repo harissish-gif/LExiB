@@ -1,0 +1,77 @@
+{
+  "passed": true,
+  "baseline": "1.6.5",
+  "english": "1.6.5-en",
+  "cases": [
+    {
+      "input": "pa-ta",
+      "mainMatches": 251,
+      "lemmas": 92,
+      "doubtful": 0,
+      "restorations": 0
+    },
+    {
+      "input": "pe-ma",
+      "mainMatches": 24,
+      "lemmas": 12,
+      "doubtful": 0,
+      "restorations": 0
+    },
+    {
+      "input": "wa-tu",
+      "mainMatches": 7,
+      "lemmas": 6,
+      "doubtful": 0,
+      "restorations": 0
+    },
+    {
+      "input": "o-ka",
+      "mainMatches": 155,
+      "lemmas": 54,
+      "doubtful": 26,
+      "restorations": 0
+    },
+    {
+      "input": "a-ko-ro",
+      "mainMatches": 181,
+      "lemmas": 58,
+      "doubtful": 0,
+      "restorations": 0
+    },
+    {
+      "input": "i-je-ro",
+      "mainMatches": 53,
+      "lemmas": 16,
+      "doubtful": 0,
+      "restorations": 0
+    },
+    {
+      "input": "a-ja",
+      "mainMatches": 31,
+      "lemmas": 12,
+      "doubtful": 4,
+      "restorations": 0
+    },
+    {
+      "input": "e-qe-ta",
+      "mainMatches": 296,
+      "lemmas": 103,
+      "doubtful": 14,
+      "restorations": 0
+    },
+    {
+      "input": "a-?-ta",
+      "mainMatches": 2365,
+      "lemmas": 718,
+      "doubtful": 115,
+      "restorations": 73
+    },
+    {
+      "input": "e-ke-qe",
+      "mainMatches": 204,
+      "lemmas": 84,
+      "doubtful": 32,
+      "restorations": 0
+    }
+  ]
+}

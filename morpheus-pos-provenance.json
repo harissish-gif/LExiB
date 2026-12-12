@@ -1,0 +1,743 @@
+{
+  "schemaVersion": 2,
+  "source": "PerseusDL/morpheus, official Greek stemlib",
+  "commit": "b1b33c56ef2338fe0dcd1893628ed638f00c0986",
+  "license": "CC BY-SA 3.0 US",
+  "keyNormalization": "Exact first token of :le: declaration. Case, *, accents, vowel-quantity marks and homograph digits are retained. No inferred aliases.",
+  "categories": [
+    "nominal",
+    "verb",
+    "adverb",
+    "conjunction",
+    "preposition",
+    "other"
+  ],
+  "method": "Input files follow the pinned Greek makefile. Explicit :no:/:aj: records provide nominal-stem evidence; :vs:/:de: and explicit verbal :wd: records provide verbal evidence. :wd: classes use the official stemtypes.table mappings. Explicit adverb/adverbial, conj and prep markers provide adverb, conjunction and preposition respectively. Pronoun/article/demonstrative/relative/particle/numeral and unresolved connective markers remain other. Bare indecl or gender/case alone is insufficient. Every explicit category is retained across records for the exact lemma key.",
+  "limitations": [
+    "Stem categories are source evidence, not contextual part-of-speech disambiguation. Some pronouns share ordinary adjective classes and require independent LSJ part-of-speech evidence.",
+    "The exact Morpheus build revision underlying Diogenes' precomputed analyses is not recorded. These independently pinned lexical sources may therefore leave unmatched keys.",
+    "Unknown keys and unspecified source records are omitted; they must not be inferred from Greek word endings.",
+    "The upstream connect marker is distinct from conj and is not promoted to conjunction. Generic other is never mapped to adverb."
+  ],
+  "sourceFileCount": 50,
+  "classifiedLemmaKeys": 115612,
+  "categoryKeyCounts": {
+    "nominal": 92637,
+    "adverb": 2579,
+    "verb": 20194,
+    "other": 223,
+    "preposition": 51,
+    "conjunction": 50
+  },
+  "multipleCategoryLemmaKeys": 119,
+  "unclassifiedLemmaKeys": 64,
+  "recordDecisions": {
+    "explicit_nominal_stem_record": 98149,
+    "explicit_function_word_marker": 4416,
+    "explicit_verbal_record": 21898,
+    "explicit_stemtype_table_class": 1358,
+    "unclassified_source_record": 85
+  },
+  "sourceTreeURL": "https://api.github.com/repos/PerseusDL/morpheus/git/trees/b1b33c56ef2338fe0dcd1893628ed638f00c0986?recursive=1",
+  "sourceTreeSha256": "ed5dccd17906e5761ffccdbaa4b2833c818d273345ef24ded991772b7dc6147c",
+  "sourceFiles": [
+    {
+      "path": "stemlib/Greek/makefile",
+      "gitBlobSHA1": "3cd01cfb526a33602b85eb45ee78796d5903cfb5",
+      "sha256": "257f982080a8d5606d74eaca3f49eef6e5171b5567afb8f382bf8b2e52343848",
+      "bytes": 2280,
+      "category": "metadata"
+    },
+    {
+      "path": "stemlib/Greek/rule_files/stemtypes.table",
+      "gitBlobSHA1": "dadaddf2b4127b5b30cfc958e423369aefcad96f",
+      "sha256": "a2cacb657dc6c2c8bd1eb54864365469bfe9800c581e417c5c519beec07b705c",
+      "bytes": 3013,
+      "category": "metadata"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/lsj.byhand",
+      "gitBlobSHA1": "4d2ff2ba51ef79b4edee3d6a001bf3a549f08eb8",
+      "sha256": "0f4dab47ddec55fc0213704e2f526f6bae7e5d0c44d814295d3b6b98cbbf2b5c",
+      "bytes": 556,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/lsj.nom",
+      "gitBlobSHA1": "ab2fd33703c1ed24acb249047b0da34611ccaf8e",
+      "sha256": "bfb03e172cb16e464ae6e97793a9c3b0d2196433e40463081f9a1e2d481af8d2",
+      "bytes": 2199654,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/lsj.vbs",
+      "gitBlobSHA1": "942c76a6fc98152c7c8551acd4bfa6809f048dba",
+      "sha256": "1169d2ccea85048e95742d12f58b49faf83fafc02f064abc2fa988239da6aa4c",
+      "bytes": 593332,
+      "category": "verb"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.algo1",
+      "gitBlobSHA1": "018f2cd9a1f8994343245ccd479755e526f6b6b9",
+      "sha256": "c9de1dcfa1636fde6cd52caab1c59d07a34a417b1ca38b8405f268ed30c07dda",
+      "bytes": 36774,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.comp",
+      "gitBlobSHA1": "f18250f65855430ce16cb330fb10a159746ab2fd",
+      "sha256": "cd9e2d8ac004f01c59bbeb512485ca04bc5bba16a162af93c6f0bb0a3895ae2e",
+      "bytes": 176,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.irreg",
+      "gitBlobSHA1": "7961d34e001fc63f937f3c165a358d486152a7e9",
+      "sha256": "e6a3f0c5fbfcb97b329e09523e2875fab38345536c09193049ae39f45c8037e7",
+      "bytes": 68348,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "gitBlobSHA1": "1213aabff9ee93979451154c498c10a18f9f5a9e",
+      "sha256": "2a122d2b42f749d52c9b76ff720443f9ad471ae9e79eb6c834a57660708f29ef",
+      "bytes": 321797,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.smith.bio",
+      "gitBlobSHA1": "62c241439119e913de1cc67c2bf3bfa6f7e80cef",
+      "sha256": "8f003586930509d123f427c6947be79ea3ab104cc220fe8fa204013700c5bb19",
+      "bytes": 16800,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom.smith.geo",
+      "gitBlobSHA1": "325307f1a7c0ca6a93edab0c8920442e7e737bcf",
+      "sha256": "045169ce87788ccbf895ffd3c45d720b2fca078768a49592ca552ee23d1dbc9b",
+      "bytes": 265932,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "gitBlobSHA1": "f6cfdf697ee5eda724c2d10e0e84b00f2b2205bf",
+      "sha256": "30267de6e3d6dadf482ffe95f859b386f2fcb13816a82f3a4b75701fbf7d5a55",
+      "bytes": 278928,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "gitBlobSHA1": "a71635abc475f610a67699708669cccc7a0be985",
+      "sha256": "f874ddc49930d1e765b52f6e458ed9d66d21797b827f392be3f926a1fca815ac",
+      "bytes": 146264,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom03",
+      "gitBlobSHA1": "51e4fbcc999ed6a23fdf1fbb3b07e4e6c095be6e",
+      "sha256": "5e24f5c2d61efd91b2c558841953312cb158a90852fc89e7bad14c4fa24699ba",
+      "bytes": 187052,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "gitBlobSHA1": "5068134d8dc1323675560b9a7e322bb9d8079370",
+      "sha256": "5c170806b2edbc804129c3e8f9c1dfb66b58971ac1a6a63f7b7b6dc4b36e0f28",
+      "bytes": 233496,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "gitBlobSHA1": "7d81c126fec7c6e5ddb7c3a12a87ada228faeeaf",
+      "sha256": "f500396c4c70f46425f155b12e4437519b9d7a909c6fee52286e76f2e12a5e22",
+      "bytes": 189652,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom06",
+      "gitBlobSHA1": "14c823abf02293cc34e0b20f9ae1d6fd0c86b6a5",
+      "sha256": "00766df7e696226ef973caadbccea70474efade623ab819e6c0a16fef078a334",
+      "bytes": 228128,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom07",
+      "gitBlobSHA1": "29cddaa9da18f02c123447b72bfee5304f588b80",
+      "sha256": "6ad5971f5f626267fb9a110c168679521de5bbf6827dd67eec88d6ed4d265b19",
+      "bytes": 17987,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom08.herod",
+      "gitBlobSHA1": "a0c3bcd000fdf8e532a9ba13762c994de7071482",
+      "sha256": "947425f6439ece47131c37b2a03e644317fceb932fc81a7e3a55df355072b7fb",
+      "bytes": 2504,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom09.homer",
+      "gitBlobSHA1": "bf1e5d4a4a8999690ccbedbe1139f5018983ce33",
+      "sha256": "5c511123f77e3300a55c7d3b1fff7531aff9a693d10b6ab60a0045921cb25365",
+      "bytes": 15847,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom09.homer.pn",
+      "gitBlobSHA1": "7d50ef8f7369ee0430059e2c198d534dbcf02bad",
+      "sha256": "d872202e216a2fbdb9334de607cb49e8b9f1f6573acd2cbdfdec90e49a4aab92",
+      "bytes": 47079,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom09.homer.tmp",
+      "gitBlobSHA1": "aed553b1245236ab3b7a5a33e026bd3d994fa1de",
+      "sha256": "6057930092e691043d9821a44032e7ead6e64cd14a5c7328a98f2ff506134cc4",
+      "bytes": 12435,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom10.crat",
+      "gitBlobSHA1": "dbde5fc1d06b8fe9a42b0034965e5dcde50a670d",
+      "sha256": "bec68e404d7ccefaa1625b8c69ade3c97b1df5c2409c92c376a91081ae0cda41",
+      "bytes": 1203,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom11.soph",
+      "gitBlobSHA1": "c639f24d10855735a0b429b28d0552515ad7d345",
+      "sha256": "93641bd318b58f956cfb2840480ada6580f6b253077595b6e8cdade94830200f",
+      "bytes": 767,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom12.tom",
+      "gitBlobSHA1": "7f98c8d258556445e58ec0627ac7220be98404d3",
+      "sha256": "e8b0ec957de0c6febfe2433024f1caa8baaa6491a5ccbed598386d4a2f86de1e",
+      "bytes": 136,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom13.paus",
+      "gitBlobSHA1": "29e697782137ba5f3bd1fe587673f39b3f5716fa",
+      "sha256": "d6dd0fcc92e49e9b7a6d431a6f393192a429ea70d457b76c71fbead38693fcbe",
+      "bytes": 7171,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom14.aesch",
+      "gitBlobSHA1": "6a309ec21a91f181d6259892ac4c0e9c429def41",
+      "sha256": "f313099af64e853d49f76f06d464bd89b1f46864bb51f5f7b650e568d8f42d80",
+      "bytes": 10061,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom15.plut",
+      "gitBlobSHA1": "3f38e16082ab663f46478e228f847e711445f890",
+      "sha256": "8d2e9068a5de89f5339d5107faeb3721e567f4a06c6566be5bc596628f18c931",
+      "bytes": 6768,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom16.apollod",
+      "gitBlobSHA1": "8e91acdaf11bb9cd582f4706cfc33c89f8e6c034",
+      "sha256": "2a0a96ba569c982dc528d72fe32af5b8edc8cea7df14a83a23ec2af5c7f4ea78",
+      "bytes": 2493,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom17.isoc",
+      "gitBlobSHA1": "461d50edebf6b8087381a4b4df74314889032cad",
+      "sha256": "94c679f76c87bef21d98637d4a2b2e89363e84cf7b99d823b518610d63b9bf0b",
+      "bytes": 1938,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom18.aeschin",
+      "gitBlobSHA1": "528132ea967afec462b3a8662f4b60197d3303f4",
+      "sha256": "8d5d0edab5c30bb9acb6b8028f0eee390ceaa3bb7b222a1fcca1cf5d54fa216a",
+      "bytes": 763,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom19.isaeus",
+      "gitBlobSHA1": "1a8e8a3a1b751183a734f22f6a5d7c9bb3825365",
+      "sha256": "7df82636e6794e9553732a96b20ee693eb7ebeb024c072f37619e0b336d3fdc4",
+      "bytes": 464,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom20.minor",
+      "gitBlobSHA1": "2643d39d84b13702d06d73d5af1e88d13d6d4379",
+      "sha256": "b6935cf664fce957cc6b4f85b5de9d89b0c8ac638969bf5c2a70eebe8cc9318b",
+      "bytes": 4161,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom21.lysias",
+      "gitBlobSHA1": "438bfd5891083c77445780dbea0d0b596ddbf357",
+      "sha256": "da905ca97497113b597815715c608e804eac984caf99797c9d9863cbe9784aec",
+      "bytes": 1196,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom22.heshom",
+      "gitBlobSHA1": "164dfdc59627af2ab840e9723b6c518102a18e77",
+      "sha256": "91c5e6460f745bc5a71c6c12547997e092d303e7b29256cc2bbd5df1fe428983",
+      "bytes": 1532,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom23.hhymn",
+      "gitBlobSHA1": "84b502d586609f9ca5171a15544f16e05b664b80",
+      "sha256": "191dcbdedc147791b5989d5d934b490947e8e7535a3e5d671cc991468c9c2eb3",
+      "bytes": 500,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom24.homerica",
+      "gitBlobSHA1": "4c136cd9f2d2f2f141e39bdb3421a15ab543bfec",
+      "sha256": "7e54c66c770b2b570b123466415774a314df2c6097a9f1bfbd3ca44eeafb029c",
+      "bytes": 1397,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom25.thuc",
+      "gitBlobSHA1": "f8a8fa4930ebd44f6f116c015cd970e067a66ece",
+      "sha256": "8116d10c14809f0ca59104b5f956de275a1b81bd961e955bf2d43680d15fd7f6",
+      "bytes": 8429,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom26.dem",
+      "gitBlobSHA1": "bee7297848097efe26e74067c07596674bbc0208",
+      "sha256": "6be1122c38d2fa2d076c6bf71435530628649a96304af42cf2e6624e138be9e4",
+      "bytes": 3862,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom27.xen",
+      "gitBlobSHA1": "d86346ee0458c69d53b70d75bfa68040c8f80280",
+      "sha256": "617d40a36d68ef3f10456f04ee15ec672606f26e6ee78d7c3d4f335d869242fa",
+      "bytes": 5593,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom28.plato",
+      "gitBlobSHA1": "beac92fe2f14ecb1a5d431c15c6980937fa7b019",
+      "sha256": "61b209768afb7ec88548ea821f47b6f75eb832cf23d9edc05449238d05ddda45",
+      "bytes": 39535,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom30.aristoph",
+      "gitBlobSHA1": "9578aee97bd1d18671599faa414e9f0f667d678a",
+      "sha256": "10f12c788a4395528c6ac8dca47a5869671fb12601c66d81ecc8f9a8d1f10a62",
+      "bytes": 1867,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom31.diod",
+      "gitBlobSHA1": "ab84afd69ab511ead76ae63bbf33dce6ee24976f",
+      "sha256": "82e89e132cf7c58bcc532414b560548d532493e92f57d303cf4bc482562c75b7",
+      "bytes": 1833,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom32.smithbio",
+      "gitBlobSHA1": "f44f2b3d0585adb6ded696ea46c852f8c6f95290",
+      "sha256": "62dbc7786dc4f0aa6735752ea057f93438e167a7d4a2f72102f6cd9a1b9a2e06",
+      "bytes": 113395,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom32.thuc.2",
+      "gitBlobSHA1": "50aaf2196397908b97ce010de9445da364c7f505",
+      "sha256": "0fa5ef563bbf63b5d00323460610a5153840bcdb8e41324b878e81c7fba46705",
+      "bytes": 2300,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom34.quint",
+      "gitBlobSHA1": "509d2c0356b4ed9ace12dda90d74e22fe2a71456",
+      "sha256": "8fc0ffd2fd9b9096bc6bf30e52ce36817688a5e44d0df7eb9e57ae32bc22bf5f",
+      "bytes": 146,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/nom36.plut",
+      "gitBlobSHA1": "cd9a4a9bb8063d1baac1c458df3d2faa8ab6aa8d",
+      "sha256": "f129549ebb94c940104df16f0261981abb9decafc1c155fba0bae810b4776686",
+      "bytes": 34,
+      "category": "nominal"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/vbs.irreg",
+      "gitBlobSHA1": "efba1d54ec5937395e37996f20dd1db7d475d8e9",
+      "sha256": "05f20d682e502981fbfc09299d852edf066bf01be0d5624a74a58edbf7f043b1",
+      "bytes": 74052,
+      "category": "verb"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/vbs.simp.02.new",
+      "gitBlobSHA1": "4ee74b7c304882c8a0d063770b72bc44825cbf9a",
+      "sha256": "016d8ecccb216ba1f9b542b56e53f3882592c3c175a7ccc721db8375cce012d8",
+      "bytes": 8725,
+      "category": "verb"
+    },
+    {
+      "path": "stemlib/Greek/stemsrc/vbs.simp.ml",
+      "gitBlobSHA1": "eb0a0156c57e7bf3a8e3ed23f89cbbf0b53d5daf",
+      "sha256": "857a00ce3cef756861f32af6380bab3537279eccb4cc2a0e3976438c202d7b5a",
+      "bytes": 311709,
+      "category": "verb"
+    }
+  ],
+  "outputSha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+  "outputBytes": 443521,
+  "extractorSha256": "ac337dc85c1e74bfc49cb308a66ed8d32a6978ab385413d7c53f7525fa77e242",
+  "validationExamples": [
+    {
+      "lemma": "au)to/s",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "lemmaLine": 12626,
+      "tag": "aj",
+      "form": "au)t",
+      "attributes": "art_adj\tsuff_acc",
+      "categories": [
+        "nominal"
+      ],
+      "reason": "explicit_nominal_stem_record"
+    },
+    {
+      "lemma": "e)mo/s",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 5838,
+      "tag": "aj",
+      "form": "e)m",
+      "attributes": "os_h_on suff_acc",
+      "categories": [
+        "nominal"
+      ],
+      "reason": "explicit_nominal_stem_record"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "e)n",
+      "attributes": "prep proclitic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "e)m",
+      "attributes": "prep proclitic epic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "e)ni/",
+      "attributes": "prep proclitic  poetic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "e)/ni",
+      "attributes": "prep proclitic  poetic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "ei)n",
+      "attributes": "prep  proclitic poetic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "e)n",
+      "path": "stemlib/Greek/stemsrc/nom02",
+      "lemmaLine": 6047,
+      "tag": "wd",
+      "form": "ei)ni/",
+      "attributes": "prep  proclitic poetic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "kai/",
+      "path": "stemlib/Greek/stemsrc/nom03",
+      "lemmaLine": 8191,
+      "tag": "wd",
+      "form": "kai/",
+      "attributes": "conj",
+      "categories": [
+        "conjunction"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "nu=n",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "lemmaLine": 10539,
+      "tag": "wd",
+      "form": "nu=n",
+      "attributes": "adverb",
+      "categories": [
+        "adverb"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "nu=n",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "lemmaLine": 10539,
+      "tag": "wd",
+      "form": "nun",
+      "attributes": "adverb enclitic",
+      "categories": [
+        "adverb"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "nu=n",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "lemmaLine": 10539,
+      "tag": "wd",
+      "form": "nu",
+      "attributes": "adverb enclitic",
+      "categories": [
+        "adverb"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "pamplhqh/s",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "lemmaLine": 752,
+      "tag": "aj",
+      "form": "pam-plhq",
+      "attributes": "hs_es suff_acc",
+      "categories": [
+        "nominal"
+      ],
+      "reason": "explicit_nominal_stem_record"
+    },
+    {
+      "lemma": "pamplhqh/s",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "lemmaLine": 752,
+      "tag": "wd",
+      "form": "pa/m-plhqes",
+      "attributes": "hs_es adverbial",
+      "categories": [
+        "adverb"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "pro/s",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "lemmaLine": 8553,
+      "tag": "wd",
+      "form": "pro/s",
+      "attributes": "prep",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "pro/s",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "lemmaLine": 8553,
+      "tag": "wd",
+      "form": "proti/",
+      "attributes": "prep epic",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "pro/s",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "lemmaLine": 8553,
+      "tag": "wd",
+      "form": "poti/",
+      "attributes": "prep epic doric",
+      "categories": [
+        "preposition"
+      ],
+      "reason": "explicit_function_word_marker"
+    },
+    {
+      "lemma": "so/s",
+      "path": "stemlib/Greek/stemsrc/nom06",
+      "lemmaLine": 589,
+      "tag": "aj",
+      "form": "s",
+      "attributes": "os_h_on suff_acc",
+      "categories": [
+        "nominal"
+      ],
+      "reason": "explicit_nominal_stem_record"
+    }
+  ],
+  "unknownExamples": [
+    {
+      "lemma": "ti/s",
+      "path": "stemlib/Greek/stemsrc/nom.irreg",
+      "line": 1372
+    },
+    {
+      "lemma": "*trifu/lios",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 334
+    },
+    {
+      "lemma": "*trifuli",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 335
+    },
+    {
+      "lemma": "*naxw/r",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 830
+    },
+    {
+      "lemma": "*)iwa/saf",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 833
+    },
+    {
+      "lemma": "*bhqlee/m",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 836
+    },
+    {
+      "lemma": "*barlaa/m",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 839
+    },
+    {
+      "lemma": "*koropai=os",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 2020
+    },
+    {
+      "lemma": "*knh/f",
+      "path": "stemlib/Greek/stemsrc/nom.proper",
+      "line": 2252
+    },
+    {
+      "lemma": "*)abba=",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "line": 47
+    },
+    {
+      "lemma": "a)mme/son",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "line": 5039
+    },
+    {
+      "lemma": "a)/sxu",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "line": 11751
+    },
+    {
+      "lemma": "a)ttaga=s",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "line": 12120
+    },
+    {
+      "lemma": "da/kru",
+      "path": "stemlib/Greek/stemsrc/nom01",
+      "line": 16831
+    },
+    {
+      "lemma": "i)w=ta",
+      "path": "stemlib/Greek/stemsrc/nom03",
+      "line": 8001
+    },
+    {
+      "lemma": "ko/ppa",
+      "path": "stemlib/Greek/stemsrc/nom03",
+      "line": 12331
+    },
+    {
+      "lemma": "lama/",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "line": 2271
+    },
+    {
+      "lemma": "mara/n",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "line": 5069
+    },
+    {
+      "lemma": "ci=",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "line": 10791
+    },
+    {
+      "lemma": "oi)o/rpata",
+      "path": "stemlib/Greek/stemsrc/nom04",
+      "line": 11758
+    },
+    {
+      "lemma": "*komi/tios",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "line": 49
+    },
+    {
+      "lemma": "*komiti",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "line": 50
+    },
+    {
+      "lemma": "*korati",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "line": 53
+    },
+    {
+      "lemma": "pa/sxa",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "line": 2519
+    },
+    {
+      "lemma": "pata/",
+      "path": "stemlib/Greek/stemsrc/nom05",
+      "line": 2522
+    }
+  ]
+}

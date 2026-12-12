@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 2,
+  "source": "Perseus Digital Library, LSJ TEI XML grammatical headers",
+  "commit": "1c34cdf756c63cf37db61bd366d733431dbd7aa0",
+  "license": "CC BY-SA 4.0",
+  "entryCount": 116497,
+  "counts": {
+    "adverb": 2011,
+    "classified": 65870,
+    "conjunction": 10,
+    "multipleCategories": 1,
+    "nominal": 59580,
+    "other": 21,
+    "preposition": 10,
+    "unclassified": 50627,
+    "verb": 4239
+  },
+  "classification": "Conservative entry-level grammatical header extraction; unknown entries have an empty category array.",
+  "nominalIncludes": [
+    "noun",
+    "adjective"
+  ],
+  "categories": [
+    "nominal",
+    "verb",
+    "adverb",
+    "conjunction",
+    "preposition",
+    "other"
+  ],
+  "limitations": [
+    "No POS is inferred from a headword suffix, an English translation, an etymology, a cross-reference, or a grammatical tag inside a later sense.",
+    "Single gender articles and explicitly tagged adjective paradigms are nominal evidence, not a complete distinction between nouns, adjectives, pronouns and numerals. Confirmed exact Morpheus analysis takes precedence for a word form.",
+    "Many verb and cross-reference entries lack explicit grammatical headers and remain unclassified. Missing evidence does not mean that an entry is not a noun, adjective or verb.",
+    "The first grammatical header is used; later sense-level changes of part of speech are not inferred. Explicit Adv., Conj. and Prep. labels retain separate categories. Other includes articles, pronouns, particles and other function-word classes; it is never promoted wholesale to adverb.",
+    "The first explicit lexical POS marker takes precedence. Later POS markers can describe a related, compared, or unattested word and are not unioned indiscriminately. A second function subtype is retained only for an unparenthesized 'also <pos>Adv./Conj./Prep.</pos>' immediately following the first sense's first direct translation; no nominal/verbal category is expanded by this exception.",
+    "Explicit pronoun labels may also be read from introductory prose after inflection spans or in the first sense before its first translation. Quotation, bibliography and foreign-span contents are never inspected by this fallback. The wider fallback does not interpret preposition or other POS mentions in paradigms."
+  ],
+  "sourceURL": "https://github.com/PerseusDL/lexica/tree/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/grc/lsj",
+  "lsjSourceFiles": [
+    {
+      "file": "grc.lsj.perseus-eng1.xml",
+      "sha256": "96c89b299bd3a81ee8707bd7092e42878d172b3f301da0adfa41d8d09dfbfde9",
+      "bytes": 42924010
+    },
+    {
+      "file": "grc.lsj.perseus-eng2.xml",
+      "sha256": "e711d36e733f6c199afb84819e86ea0f607b92cbaea4ee8a915e77ebc4662ced",
+      "bytes": 5015362
+    },
+    {
+      "file": "grc.lsj.perseus-eng3.xml",
+      "sha256": "2853d7882df86225df5824e63b579f1ac84f72a89f2ae75961a77a443b4958fa",
+      "bytes": 4183229
+    },
+    {
+      "file": "grc.lsj.perseus-eng4.xml",
+      "sha256": "dbe9a65694887bac4e99c41155e48926ab4b840157ce955479642925bdfc029b",
+      "bytes": 14589047
+    },
+    {
+      "file": "grc.lsj.perseus-eng5.xml",
+      "sha256": "ea63fc316565059bc05c338f369f72b1366dc464e3b3d761e1f9ad447416eb3f",
+      "bytes": 40083320
+    },
+    {
+      "file": "grc.lsj.perseus-eng6.xml",
+      "sha256": "ce0111eb40d9b9d720e59e0d6caaa97b3386ff72f46b195d7a238756d1348479",
+      "bytes": 16114
+    },
+    {
+      "file": "grc.lsj.perseus-eng7.xml",
+      "sha256": "5340dd231acf6bc79d134e57def4c459c71ed9afbcd0ef3ad4457ebcab164c17",
+      "bytes": 1233933
+    },
+    {
+      "file": "grc.lsj.perseus-eng8.xml",
+      "sha256": "94ea07a228bb7a25f1d2cf93fe0f3fa4b72e6b17553fca069ad06ae5bb78f518",
+      "bytes": 2872655
+    },
+    {
+      "file": "grc.lsj.perseus-eng9.xml",
+      "sha256": "7f274c8dce5f6837c55f3f3db5c8e86c84c70c42631bb07b761b196d5c0d4f86",
+      "bytes": 4732105
+    },
+    {
+      "file": "grc.lsj.perseus-eng10.xml",
+      "sha256": "51e496289761bab5fb0c4346eded476f12266ce203a30ed2d0fb7500193a9a81",
+      "bytes": 4600809
+    },
+    {
+      "file": "grc.lsj.perseus-eng11.xml",
+      "sha256": "aefc985475f565798afc59ead25d6afa7175dfbc2ab858ef26cc0f3742b84809",
+      "bytes": 23622707
+    },
+    {
+      "file": "grc.lsj.perseus-eng12.xml",
+      "sha256": "6f58010f38711cdcd2812ec9baaedc6d51f2cc39adb24ae9941371c0f2cc2543",
+      "bytes": 6753569
+    },
+    {
+      "file": "grc.lsj.perseus-eng13.xml",
+      "sha256": "983c54dbb094763cb2b92a130656fdd73454b9e85bcfbd121c578c7f4795d58c",
+      "bytes": 12285945
+    },
+    {
+      "file": "grc.lsj.perseus-eng14.xml",
+      "sha256": "8190b1823958783f4820fa7dbeef590cb7f46a50f366473d3008778dfd260c3c",
+      "bytes": 4142602
+    },
+    {
+      "file": "grc.lsj.perseus-eng15.xml",
+      "sha256": "a5f8cc41fe8a05ad3dc45e105e647f20cadebd46ca5250256fe79913746eedb0",
+      "bytes": 923195
+    },
+    {
+      "file": "grc.lsj.perseus-eng16.xml",
+      "sha256": "492ce0d174267544388f4938324a4137f21a8d7ae86e5d28dec5beaf1a496b7e",
+      "bytes": 12280021
+    },
+    {
+      "file": "grc.lsj.perseus-eng17.xml",
+      "sha256": "4c02d9b465e684d4d83286c80049492e7c5e81250e3ed8e6b1ca1d3fb21a6dc5",
+      "bytes": 38222361
+    },
+    {
+      "file": "grc.lsj.perseus-eng18.xml",
+      "sha256": "72f346e95bf9cb334d119103ff1cab89e39b0bb2fae1364de51428ac8655f727",
+      "bytes": 677033
+    },
+    {
+      "file": "grc.lsj.perseus-eng19.xml",
+      "sha256": "867386bbb250dc127d73ba105a92fd3a2115a94702ec3c1ffdea575c77bdca57",
+      "bytes": 670625
+    },
+    {
+      "file": "grc.lsj.perseus-eng20.xml",
+      "sha256": "b39478b6c607db3750ab71e5c4dc4ff40b688cac3d966f4afe62d5ec281e142b",
+      "bytes": 2250426
+    },
+    {
+      "file": "grc.lsj.perseus-eng21.xml",
+      "sha256": "21e5b7e46964192e520c90a177b2dc5c7893e524afce356ccbf9054d43d03189",
+      "bytes": 22839429
+    },
+    {
+      "file": "grc.lsj.perseus-eng22.xml",
+      "sha256": "953b6c398e460cd633be2fefc144e17399a3a9f111d3388d032023227380149b",
+      "bytes": 11627384
+    },
+    {
+      "file": "grc.lsj.perseus-eng23.xml",
+      "sha256": "36ad46cab32dc131619a902d959893a407f1fcfc743c7e129ea9aee6fbde6597",
+      "bytes": 9108198
+    },
+    {
+      "file": "grc.lsj.perseus-eng24.xml",
+      "sha256": "6d3d8c83110b0a3b94c97cf2f9ddf8ced87a6d740a312de2b8a21a3b224677c7",
+      "bytes": 8185812
+    },
+    {
+      "file": "grc.lsj.perseus-eng25.xml",
+      "sha256": "5ba38f1e6f5886af6ee236028d6aee8e910aec89cb66954ae719a05a6866111d",
+      "bytes": 6534845
+    },
+    {
+      "file": "grc.lsj.perseus-eng26.xml",
+      "sha256": "174f544c0afed660fb0aebf7457da4d78a26889b8d40922533473bdf0a6b5c9e",
+      "bytes": 1597122
+    },
+    {
+      "file": "grc.lsj.perseus-eng27.xml",
+      "sha256": "23bea40e1fe0484c39df438112c9cf728df29f3c97d9c465f1b1aaa194840ab6",
+      "bytes": 1657086
+    }
+  ],
+  "evidenceCounts": {
+    "explicit_coordinated_function_pos": 1,
+    "header_explicit_grammatical_label_conjunction": 10,
+    "header_explicit_grammatical_label_other": 21,
+    "header_explicit_grammatical_label_preposition": 10,
+    "header_primary_pos_adverb": 2010,
+    "header_primary_pos_nominal": 138,
+    "header_single_gender_article": 35222,
+    "header_tagged_adjective_paradigm": 24398,
+    "header_verbal_inflection": 4239,
+    "no_unambiguous_header_evidence": 50627
+  },
+  "validationExamples": [
+    {
+      "id": "n6",
+      "key": "a)a/atos",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [
+        "nominal"
+      ],
+      "evidence": [
+        "header_tagged_adjective_paradigm"
+      ]
+    },
+    {
+      "id": "n10",
+      "key": "a)a/zw",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n64",
+      "key": "a)bato/omai",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [
+        "verb"
+      ],
+      "evidence": [
+        "header_verbal_inflection"
+      ]
+    },
+    {
+      "id": "n126",
+      "key": "a)bohqi/",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [
+        "adverb"
+      ],
+      "evidence": [
+        "header_primary_pos_adverb"
+      ]
+    },
+    {
+      "id": "n319",
+      "key": "a)game/nws",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [
+        "adverb"
+      ],
+      "evidence": [
+        "header_primary_pos_adverb"
+      ]
+    },
+    {
+      "id": "n13096",
+      "key": "a)po/llumi",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n17907",
+      "key": "au)to/s",
+      "file": "grc.lsj.perseus-eng1.xml",
+      "categories": [
+        "other"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_other"
+      ]
+    },
+    {
+      "id": "n23708",
+      "key": "dei=na",
+      "file": "grc.lsj.perseus-eng4.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n34194",
+      "key": "e)mo/s",
+      "file": "grc.lsj.perseus-eng5.xml",
+      "categories": [
+        "other"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_other"
+      ]
+    },
+    {
+      "id": "n34700",
+      "key": "e)n",
+      "file": "grc.lsj.perseus-eng5.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n44308",
+      "key": "eu)kratw=s",
+      "file": "grc.lsj.perseus-eng5.xml",
+      "categories": [
+        "adverb"
+      ],
+      "evidence": [
+        "header_primary_pos_adverb"
+      ]
+    },
+    {
+      "id": "n46801",
+      "key": "h)/kistos",
+      "file": "grc.lsj.perseus-eng8.xml",
+      "categories": [
+        "nominal"
+      ],
+      "evidence": [
+        "header_primary_pos_nominal"
+      ]
+    },
+    {
+      "id": "n51951",
+      "key": "kai/1",
+      "file": "grc.lsj.perseus-eng11.xml",
+      "categories": [
+        "adverb",
+        "conjunction"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_conjunction",
+        "explicit_coordinated_function_pos"
+      ]
+    },
+    {
+      "id": "n71308",
+      "key": "nu=n1",
+      "file": "grc.lsj.perseus-eng14.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n71882",
+      "key": "o(1",
+      "file": "grc.lsj.perseus-eng16.xml",
+      "categories": [
+        "other"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_other"
+      ]
+    },
+    {
+      "id": "n76062",
+      "key": "ou(=tos",
+      "file": "grc.lsj.perseus-eng16.xml",
+      "categories": [
+        "other"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_other"
+      ]
+    },
+    {
+      "id": "n88443",
+      "key": "pro/s",
+      "file": "grc.lsj.perseus-eng17.xml",
+      "categories": [
+        "preposition"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_preposition"
+      ]
+    },
+    {
+      "id": "n91428",
+      "key": "pukno/n",
+      "file": "grc.lsj.perseus-eng17.xml",
+      "categories": [
+        "nominal"
+      ],
+      "evidence": [
+        "header_primary_pos_nominal"
+      ]
+    },
+    {
+      "id": "n95610",
+      "key": "so/s",
+      "file": "grc.lsj.perseus-eng21.xml",
+      "categories": [
+        "nominal"
+      ],
+      "evidence": [
+        "header_primary_pos_nominal"
+      ]
+    },
+    {
+      "id": "n99819",
+      "key": "su/neggus",
+      "file": "grc.lsj.perseus-eng21.xml",
+      "categories": [
+        "adverb"
+      ],
+      "evidence": [
+        "header_primary_pos_adverb"
+      ]
+    },
+    {
+      "id": "n104051",
+      "key": "tis",
+      "file": "grc.lsj.perseus-eng22.xml",
+      "categories": [
+        "other"
+      ],
+      "evidence": [
+        "header_explicit_grammatical_label_other"
+      ]
+    },
+    {
+      "id": "n104655",
+      "key": "trei=s",
+      "file": "grc.lsj.perseus-eng22.xml",
+      "categories": [],
+      "evidence": [
+        "no_unambiguous_header_evidence"
+      ]
+    },
+    {
+      "id": "n105175",
+      "key": "tri/pos",
+      "file": "grc.lsj.perseus-eng22.xml",
+      "categories": [
+        "nominal"
+      ],
+      "evidence": [
+        "header_single_gender_article"
+      ]
+    }
+  ],
+  "outputSha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+  "outputBytes": 327682,
+  "uncompressedBytes": 1983685,
+  "extractor": "tools/build_lsj_pos.py",
+  "extractorSha256": "d721adc1664f69ea67921114f4929bbc10cca8ebd04968b381c85ee0b7cb0949"
+}
