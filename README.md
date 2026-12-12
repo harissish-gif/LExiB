@@ -16,10 +16,10 @@ Release files: `LexiB-1.6.6-English.exe` (standalone Windows x64 application) an
 - The existing initial/glide rules are retained: optional unwritten /s/ only before **p, b, pʰ, t, d, tʰ, k, g, kʰ, kʷ, gʷ, kʷʰ**; contextual **j → ∅ after i, j → ι after another vowel**.
 - Orthographic-strength hierarchy, conditional auxiliary vowels, special signs, final consonants, diphthongs, and optional clitic segmentation. Experimental values are labelled and opt-in.
 - LSJ, precomputed Morpheus analyses (from Diogenes), and Hesychius; LSJ takes precedence over duplicate Hesychius headwords. Exact form/lemma duplicates are merged; distinct homonyms and alternative morphology are retained.
-- Morphological screening separates doubtful Morpheus form–lemma links; it is not a full morphological verifier. The two reviewed ὠργᾷ → ἀργός associations remain excluded.
+- Morphological screening separates doubtful Morpheus form–lemma links; it is not a full morphological verifier.
 - Known-position restoration of exactly one missing written sign: `a-?-ta`, `?-mo-ta`, `a-mo-?`. All active candidate signs are tested at the marked position. The result retains every restoration path; multiple gaps and an unknown position are not supported.
 - Compatible phonetic-form search, lemma filters, parts of speech, detailed counters, cancellation, full CSV/JSON exports, and SVG diagrams.
-- Public edition: no Beekes PDF, derived index, review data, or references in the user interface or exports. Source lexical text, headwords, and Greek glosses retain their original language.
+- Source lexical text, headwords, and Greek glosses retain their original language.
 
 A compatible match is a hypothesis under the implemented rules and finite lexical inventories, not a proven historical reading or a contextual translation. The program does not implement full historical reconstruction or automated semantic analysis of a tablet.
 
