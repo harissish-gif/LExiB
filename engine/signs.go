@@ -1,4 +1,4 @@
-// Revised values follow LB rules(2).docx and Φωνητικές μετεγγραφές LB(1).docx.
+// Revised values follow LexiB_Complete 1.6.6.docx.
 // Unspecified additional/experimental signs retain their previous registry entries.
 // Unicode names supply glyph identity only, never scholarly certainty.
 package engine
@@ -19,8 +19,8 @@ type Sign struct {
 }
 
 var signTable = []Sign{
-	{ID: "*08", Label: "a", Glyph: "𐀀", Category: "basic", Values: []string{"a", "ā", "ai", "au"}, Note: "Revised table: /ā, ă, ai, au/ → α/η, α, αι, αυ. The Greek equivalent η applies to ā."},
-	{ID: "*38", Label: "e", Glyph: "𐀁", Category: "basic", Values: []string{"e", "ē", "ei", "eu"}, Note: "Revised table: /e, ē, ei, eu/ → ε, η, ει, ευ."},
+	{ID: "*08", Label: "a", Glyph: "𐀀", Category: "basic", Values: []string{"a", "ā", "ai"}, Note: "Revised table: /ā, ă, ai/ → α/η, α, αι. The Greek equivalent η applies to ā. /au/ requires the dedicated au/a₄ sign or an explicitly written sequence."},
+	{ID: "*38", Label: "e", Glyph: "𐀁", Category: "basic", Values: []string{"e", "ē", "ei"}, Note: "Revised table: /e, ē, ei/ → ε, η, ει. /eu/ requires an explicitly written sequence."},
 	{ID: "*28", Label: "i", Glyph: "𐀂", Category: "basic", Values: []string{"i", "ī"}, Note: "Vowel quantity and accent are not marked (rule 2)."},
 	{ID: "*61", Label: "o", Glyph: "𐀃", Category: "basic", Values: []string{"o", "ō", "oi", "ou"}, Note: "Revised table: /ō, ŏ, oi, ou/ → ω, ο, οι, ου."},
 	{ID: "*10", Label: "u", Glyph: "𐀄", Category: "basic", Values: []string{"u"}, Note: "Vowel quantity and accent are not marked (rule 2)."},

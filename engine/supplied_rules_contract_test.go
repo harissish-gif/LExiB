@@ -6,7 +6,8 @@ import (
 )
 
 // These contracts are independently derived from the two documents supplied
-// on 2026-12-06. They test spelling compatibility, not the existence, meaning,
+// on 2026-12-06, with the a/e alternatives revised by LexiB_Complete 1.6.6.
+// They test spelling compatibility, not the existence, meaning,
 // or preferred interpretation of any lexical item. ASCII phones follow the
 // engine's documented convention: E = eta, P = ph, K = kh, T = th.
 // Source locators refer to document sections/rules or phonetic-table pages, not implementation details.
@@ -16,14 +17,14 @@ func TestSuppliedRulesContract(t *testing.T) {
 		accept, reject         []string
 	}{
 		{
-			name: "ordinary_a_can_omit_diphthong_u", spelling: "a",
-			source: "Φωνητικές μετεγγραφές LB, p.1 row1; LB rules(2).docx §4 rule5",
-			accept: []string{"au"}, reject: []string{"a:u"},
+			name: "ordinary_a_excludes_unwritten_diphthong_u", spelling: "a",
+			source: "LexiB_Complete 1.6.6, §2 phonetic table, a row: ā, ă, ai",
+			accept: []string{"a", "A", "ai", "E"}, reject: []string{"au", "a:u"},
 		},
 		{
-			name: "ordinary_e_can_omit_diphthong_u", spelling: "re-ko",
-			source: "Φωνητικές μετεγγραφές LB, p.1 row2; LB rules(2).docx §4 rule5",
-			accept: []string{"leukos"}, reject: []string{"le:ukos"},
+			name: "ordinary_e_excludes_unwritten_diphthong_u", spelling: "re-ko",
+			source: "LexiB_Complete 1.6.6, §2 phonetic table, e row: e, ē, ei",
+			accept: []string{"lekos", "lEkos", "leikos"}, reject: []string{"leukos", "le:ukos"},
 		},
 		{
 			name: "ordinary_o_can_omit_diphthong_u", spelling: "o",

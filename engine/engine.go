@@ -204,17 +204,19 @@ func NewWithSupplement(compressedJSON, supplementaryJSON []byte, posPackages ...
 	}
 	e.data.Meta["indexedFormLemmaPairs"] = indexed
 	e.data.Meta["spellingKeys"] = len(e.index)
-	e.data.Meta["appVersion"] = "1.6.5-en-public"
-	e.data.Meta["rulesRevision"] = "new-rules-2026-12-11-j-context"
+	e.data.Meta["appVersion"] = "1.6.6-en-public"
+	e.data.Meta["rulesRevision"] = "lexib-1.6.6-phonetic-table-terminal-y"
 	e.data.Meta["partOfSpeechCounts"] = posCounts
-	e.data.Meta["ruleSource"] = "LB-rules.docx and LB-phonetic-transcriptions(1).docx"
-	e.data.Meta["scope"] = "The same first three steps: signs → transliteration → phonetic hypotheses and Greek dictionary comparison. Step 3 applies the Greek equivalents of the revised table; step 4 etymological reconstruction is not added."
+	e.data.Meta["ruleSource"] = "LexiB_Complete 1.6.6.docx, phonetic table and spelling rules"
+	e.data.Meta["scope"] = "The same first three steps: signs → transliteration → phonetic hypotheses and Greek dictionary comparison. Step 3 applies the Greek equivalents of the 1.6.6 table. Steps 4 and 5, historical reconstruction and contextual semantic analysis, remain unimplemented."
 	e.data.Meta["notes"] = []string{
 		"LSJ: all entries from the 27 Perseus XML files are included, with the full text in plain format. Greek passages were converted from Beta Code to Unicode.",
 		"Morphological screening: insufficiently documented initial-vowel changes and apparent changes at the start of nominal stems are presented separately. This is not full morphological verification. Reviewed corrections exclude only the two links ὠργᾷ → ἀργός A/B. Unambiguous links of the same lemma to LSJ are merged, preserving homonyms and morphological analyses.",
 		"Morpheus: the actual precomputed Greek analysis table distributed with Diogenes is included. The productive analyzer is not run and not every theoretically possible form is covered.",
 		"Matches test spelling compatibility, not historical identity or meaning. Comparative phonetics uses υ→u and aspirated stops φ→pʰ, θ→tʰ, χ→kʰ.",
 		"Accents come from dictionaries. Unaccented Greek equivalents of phonetic hypotheses are not verified lemmas. The revised table permits w→ϝ/absence, j→∅ after i and j→ι after another vowel, ā→α/η and the specified Greek equivalents of q/z. Internal h is retained as ͱ in illustrative reconstructions.",
+		"The 1.6.6 table gives ordinary a-quality signs a/ā/ai and ordinary e-quality signs e/ē/ei, without single-sign au/eu alternatives. Dedicated a₄ (au), explicitly written vowel sequences, and o/ō/oi/ou retain their separate values.",
+		"The wholly unwritten final position Y permits absence or r, n, s, ns, ks, ps, kʷs. Each final cluster is one alternative. The separate written-final-stop rule retains its requirement that the auxiliary vowel match the preceding actual vowel in quality.",
 		"Segmented/compound lemma expressions are retained. Their LSJ link may concern the base word. Diogenes alphabetical proximity pointers are not treated as lemma matches.",
 		"The revised general orthographic-strength rule, five cluster rules, supplementary rules and phonetic table are implemented. The hierarchy is stop > fricative > nasal > glide > liquid. Internal clusters permit omission only of a weaker first consonant; full spelling requires the first consonant to have equal or greater strength. Optional initial S applies only before p, b, pʰ, t, d, tʰ, k, g, kʰ, kʷ, gʷ, kʷʰ. Auxiliary i before j without agreement with the next vowel is not permitted. Identical geminates, final clusters and special signs retain their separate rules. Explicit /z/ is classified as a fricative only as a comparative phonetic symbol, not a historical identification of ζ. q environments are checked locally after auxiliary vowels are removed and before j/w loss; stem boundaries are not invented. Matches remain hypotheses of spelling compatibility.",
 		"Uncertain values are enabled only in experimental mode. *19, *34, *47, *49 and *89 lack sufficiently established phonetic analyses. *92 has no separate Unicode character in the current table.",

@@ -1,0 +1,621 @@
+{
+  "repository": "https://github.com/harissish-gif/LExiB",
+  "tag": "v1.6.5",
+  "commit": "405ecb8c3beec6d364e0b47b6963bed75295d84db0876795ad77a91bf979de9d",
+  "original_source_release_zip_present": false,
+  "restoration": "Published repository had every source file at root. Restored known project folder structure without altering bytes. GitHub auto-numbered duplicate basenames were mapped by content and original package structure.",
+  "source_archive_sha256": "9b783e8c430fa09f67e75bc24cbd981a1cc22ceef6fec24bcbf63f320340ebac",
+  "files": [
+    {
+      "published_path": "CC-BY-SA-3.0-US (2).txt",
+      "restored_path": "web/licenses/CC-BY-SA-3.0-US.txt",
+      "bytes": 21311,
+      "sha256": "b4eb61b28197c1d29630dbbad291837c09aadf99a3b2a628804f514a4b6b0164"
+    },
+    {
+      "published_path": "CC-BY-SA-3.0-US.txt",
+      "restored_path": "THIRD_PARTY/CC-BY-SA-3.0-US.txt",
+      "bytes": 21311,
+      "sha256": "b4eb61b28197c1d29630dbbad291837c09aadf99a3b2a628804f514a4b6b0164"
+    },
+    {
+      "published_path": "Diogenes-GPL-3.0 (3).txt",
+      "restored_path": "web/licenses/Diogenes-GPL-3.0.txt",
+      "bytes": 32760,
+      "sha256": "aa4569982995c7bf2840314a087e918c945340a8f557e84fb572ddaa73355940"
+    },
+    {
+      "published_path": "Diogenes-GPL-3.0.txt",
+      "restored_path": "THIRD_PARTY/Diogenes-GPL-3.0.txt",
+      "bytes": 32760,
+      "sha256": "aa4569982995c7bf2840314a087e918c945340a8f557e84fb572ddaa73355940"
+    },
+    {
+      "published_path": "Diogenes-prebuilt-README (4).md",
+      "restored_path": "web/licenses/Diogenes-prebuilt-README.md",
+      "bytes": 237,
+      "sha256": "1093d1b4722a2535738a8b5785b0c92885125b7448e2db7d7928a1c2e5bed9ec"
+    },
+    {
+      "published_path": "Diogenes-prebuilt-README.md",
+      "restored_path": "THIRD_PARTY/Diogenes-prebuilt-README.md",
+      "bytes": 237,
+      "sha256": "1093d1b4722a2535738a8b5785b0c92885125b7448e2db7d7928a1c2e5bed9ec"
+    },
+    {
+      "published_path": "Go-BSD-LICENSE (5).txt",
+      "restored_path": "web/licenses/Go-BSD-LICENSE.txt",
+      "bytes": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "published_path": "Go-BSD-LICENSE.txt",
+      "restored_path": "THIRD_PARTY/Go-BSD-LICENSE.txt",
+      "bytes": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "published_path": "HESYCHIUS-NOTICE (6).txt",
+      "restored_path": "web/licenses/HESYCHIUS-NOTICE.txt",
+      "bytes": 2606,
+      "sha256": "499998cd5a2e9e62a37979d361ef9f6604e10acc3ba847cfa0b4740fff674ceb"
+    },
+    {
+      "published_path": "HESYCHIUS-NOTICE.txt",
+      "restored_path": "THIRD_PARTY/HESYCHIUS-NOTICE.txt",
+      "bytes": 2606,
+      "sha256": "499998cd5a2e9e62a37979d361ef9f6604e10acc3ba847cfa0b4740fff674ceb"
+    },
+    {
+      "published_path": "LICENSE",
+      "restored_path": "LICENSE",
+      "bytes": 1288,
+      "sha256": "c5012f84bb533ef6280a27f376ff8b96f9395292a09110b980456a0d098e5d2a"
+    },
+    {
+      "published_path": "LICENSE.txt",
+      "restored_path": "web/licenses/LICENSE.txt",
+      "bytes": 1288,
+      "sha256": "c5012f84bb533ef6280a27f376ff8b96f9395292a09110b980456a0d098e5d2a"
+    },
+    {
+      "published_path": "LSJ-CC-BY-SA-4.0 (7).md",
+      "restored_path": "web/licenses/LSJ-CC-BY-SA-4.0.md",
+      "bytes": 18625,
+      "sha256": "ccf0e8ce183761bf82700126cc45a4e907b2cede024e65e3fef5c2338b9b7063"
+    },
+    {
+      "published_path": "LSJ-CC-BY-SA-4.0.md",
+      "restored_path": "THIRD_PARTY/LSJ-CC-BY-SA-4.0.md",
+      "bytes": 18625,
+      "sha256": "ccf0e8ce183761bf82700126cc45a4e907b2cede024e65e3fef5c2338b9b7063"
+    },
+    {
+      "published_path": "Morpheus-README (8).md",
+      "restored_path": "web/licenses/Morpheus-README.md",
+      "bytes": 1150,
+      "sha256": "5c5342e0a67e1a1f9480eacf8d636df67544e2a019bec9688605cf74e1285fc0"
+    },
+    {
+      "published_path": "Morpheus-README.md",
+      "restored_path": "THIRD_PARTY/Morpheus-README.md",
+      "bytes": 1150,
+      "sha256": "5c5342e0a67e1a1f9480eacf8d636df67544e2a019bec9688605cf74e1285fc0"
+    },
+    {
+      "published_path": "NotoSansLinearB-OFL (9).txt",
+      "restored_path": "web/licenses/NotoSansLinearB-OFL.txt",
+      "bytes": 4384,
+      "sha256": "bc7112fdaa4a03fd869deca0d0454cd34fa575663a194cec9578da5489f713b3"
+    },
+    {
+      "published_path": "NotoSansLinearB-OFL.txt",
+      "restored_path": "THIRD_PARTY/NotoSansLinearB-OFL.txt",
+      "bytes": 4384,
+      "sha256": "bc7112fdaa4a03fd869deca0d0454cd34fa575663a194cec9578da5489f713b3"
+    },
+    {
+      "published_path": "NotoSansLinearB-Regular.ttf",
+      "restored_path": "web/fonts/NotoSansLinearB-Regular.ttf",
+      "bytes": 135716,
+      "sha256": "c69e7a80ad643b7f05fea03bf4102a659489b045533f6ac5539c3600c98fdb06"
+    },
+    {
+      "published_path": "README (1).md",
+      "restored_path": "THIRD_PARTY/README.md",
+      "bytes": 10987,
+      "sha256": "125383e5ccd6a62d2fa8f2aaa4a5acbc48595951c43b440df9944e0ec7f88be8"
+    },
+    {
+      "published_path": "README (10).md",
+      "restored_path": "web/licenses/README.md",
+      "bytes": 10987,
+      "sha256": "125383e5ccd6a62d2fa8f2aaa4a5acbc48595951c43b440df9944e0ec7f88be8"
+    },
+    {
+      "published_path": "README (16).md",
+      "restored_path": "README.md",
+      "bytes": 9248,
+      "sha256": "2a386466c40b8ec91fa203d792e502f5f2050eead1c68e6001d15293b52a3483"
+    },
+    {
+      "published_path": "README.md",
+      "restored_path": "data/README.md",
+      "bytes": 924,
+      "sha256": "95a3935f9941e18bbbc15bfc90b1491f8654dffe3842f6fe9bb9c133bdfc9870"
+    },
+    {
+      "published_path": "analysis_cache.go",
+      "restored_path": "analysis_cache.go",
+      "bytes": 2167,
+      "sha256": "30af79dc598e574b1c4cc0b44aee155f09474bc4dbe3aa1b97511daf51e0196d"
+    },
+    {
+      "published_path": "app.js",
+      "restored_path": "web/app.js",
+      "bytes": 121733,
+      "sha256": "c52181c67f4e5ab69df44f610503b9129ddaa93803087de3295b988366edf353"
+    },
+    {
+      "published_path": "build-windows.cmd",
+      "restored_path": "build-windows.cmd",
+      "bytes": 408,
+      "sha256": "c3b2e302c8c34b50b97fd791221552d77ff69d14c05e886fe2773eb0a05fd033"
+    },
+    {
+      "published_path": "build.sh",
+      "restored_path": "build.sh",
+      "bytes": 246,
+      "sha256": "94bc02c830a8ea7aa7f2ce1771c881b3d5e8bf75fedac954ce55b95a014e92d8"
+    },
+    {
+      "published_path": "build_hesychius.py",
+      "restored_path": "tools/build_hesychius.py",
+      "bytes": 21239,
+      "sha256": "01478c4f4651cea294aa05cf05310f00183c6c6d90106d5cc97a59242fa7b617"
+    },
+    {
+      "published_path": "build_lexicon.py",
+      "restored_path": "tools/build_lexicon.py",
+      "bytes": 17242,
+      "sha256": "31cf18a2070a1fb7105590ac3a1510ce19bd531c4c7ce2c2b1deb11eae0cf4fc"
+    },
+    {
+      "published_path": "build_lsj_pos.py",
+      "restored_path": "tools/build_lsj_pos.py",
+      "bytes": 26226,
+      "sha256": "d721adc1664f69ea67921114f4929bbc10cca8ebd04968b381c85ee0b7cb0949"
+    },
+    {
+      "published_path": "build_morpheus_pos.py",
+      "restored_path": "tools/build_morpheus_pos.py",
+      "bytes": 14505,
+      "sha256": "ac337dc85c1e74bfc49cb308a66ed8d32a6978ab385413d7c53f7525fa77e242"
+    },
+    {
+      "published_path": "ci.yml",
+      "restored_path": ".github/workflows/ci.yml",
+      "bytes": 382,
+      "sha256": "b4eb9bd60e1c0e0b0f6518dc6901d359fc50b2d750336b91475c7e0457225ee0"
+    },
+    {
+      "published_path": "diagram.go",
+      "restored_path": "engine/diagram.go",
+      "bytes": 11303,
+      "sha256": "8f1768b984b389b3d0ac1dd3063b82aa5fdbf568c964d262d22dc54d97a06354"
+    },
+    {
+      "published_path": "diagram_test.go",
+      "restored_path": "engine/diagram_test.go",
+      "bytes": 8205,
+      "sha256": "e7ff5e481cead640de8726fe4a41c484167cb74d654f135ac023776446ba8e1d"
+    },
+    {
+      "published_path": "dictionaries.go",
+      "restored_path": "engine/dictionaries.go",
+      "bytes": 9486,
+      "sha256": "f93ed84981dbc3a3240a4d2a9f2e1d58eeed6d13eda15dda3cc68cdbf926f6f0"
+    },
+    {
+      "published_path": "dictionaries_test.go",
+      "restored_path": "engine/dictionaries_test.go",
+      "bytes": 8460,
+      "sha256": "7e87ef6553f7acc0eb837ea6f480810549e3f08323a45608d22b3001052c1b6c"
+    },
+    {
+      "published_path": "download",
+      "restored_path": ".gitignore",
+      "bytes": 295,
+      "sha256": "81a9321e6f1623332b4effa69faa1096c3a6b19f9ab1b0cf82328efcbf5b2939"
+    },
+    {
+      "published_path": "engine.go",
+      "restored_path": "engine/engine.go",
+      "bytes": 31379,
+      "sha256": "f28f0307f8b39d6fbd7f07b29ff7b96c5577e28c7d27d602e9d1feeee225f7bf"
+    },
+    {
+      "published_path": "examples.go",
+      "restored_path": "engine/examples.go",
+      "bytes": 5176,
+      "sha256": "cbb6fba8af87a12a9c2bae8e90132255bf18b4e79070bddbd53b212a46bcac70"
+    },
+    {
+      "published_path": "examples.txt",
+      "restored_path": "examples.txt",
+      "bytes": 79,
+      "sha256": "569f2559839fabd579836e69ddf57a6d4887cc60ee1408882ac5e8c999e2a173"
+    },
+    {
+      "published_path": "extract_local_data.py",
+      "restored_path": "tools/extract_local_data.py",
+      "bytes": 1531,
+      "sha256": "1679f167f556be0ab03003006cca41a5bc018a742e23e6b9b335a9323308c33a"
+    },
+    {
+      "published_path": "go.mod",
+      "restored_path": "go.mod",
+      "bytes": 26,
+      "sha256": "7f6412bc65b763e6b56a4542653ca76cd9d73534a62043de8a115effa35d2087"
+    },
+    {
+      "published_path": "greek.go",
+      "restored_path": "engine/greek.go",
+      "bytes": 12804,
+      "sha256": "9b37f2984e27f4297be347ca2b9d711a486105f8d13ee5f4d2f9de45878f5f32"
+    },
+    {
+      "published_path": "hesychius-provenance (11).json",
+      "restored_path": "web/licenses/hesychius-provenance.json",
+      "bytes": 24824,
+      "sha256": "ae927efc2f59d8661e49bd545b41bfa431f8bc6e30e988d79a661a0535f4d616"
+    },
+    {
+      "published_path": "hesychius-provenance.json",
+      "restored_path": "data/hesychius-provenance.json",
+      "bytes": 24824,
+      "sha256": "ae927efc2f59d8661e49bd545b41bfa431f8bc6e30e988d79a661a0535f4d616"
+    },
+    {
+      "published_path": "icon.svg",
+      "restored_path": "web/icon.svg",
+      "bytes": 306,
+      "sha256": "7a00722267b74ff9d5143698802f7faebb3c8fc8a992ad80b213cd50547e7981"
+    },
+    {
+      "published_path": "index (12).html",
+      "restored_path": "web/licenses/index.html",
+      "bytes": 1655,
+      "sha256": "46e8f200b0ec0e888a8dd5b1f677958e1029d98f4253b7550f29e3267a867da6"
+    },
+    {
+      "published_path": "index.html",
+      "restored_path": "web/index.html",
+      "bytes": 14723,
+      "sha256": "e3c3b86099911b1e2c6258c68d0b1fbfcdb0c84326e34d027fc5b3c7689f340f"
+    },
+    {
+      "published_path": "initial_diphthong_test.go",
+      "restored_path": "engine/initial_diphthong_test.go",
+      "bytes": 2258,
+      "sha256": "abb45100cffc6136f0605143054fa7e64b265fc54cfca44880d1644bae2076f1"
+    },
+    {
+      "published_path": "j_context_test.go",
+      "restored_path": "engine/j_context_test.go",
+      "bytes": 1504,
+      "sha256": "38084e654aa6ca3109639863503f3ee84e616e7be96474fb958fed8b83840bde"
+    },
+    {
+      "published_path": "lemma_beekes.go",
+      "restored_path": "engine/lemma_beekes.go",
+      "bytes": 19261,
+      "sha256": "076c71903a28cb3603aa4d24643ca8c54139ec63c7cf26677013108b0ef94d32"
+    },
+    {
+      "published_path": "lemma_beekes_test.go",
+      "restored_path": "engine/lemma_beekes_test.go",
+      "bytes": 10248,
+      "sha256": "d2e16c9f431d5c0e52fbfdca69b0e45eb9131babebc11e36f7c0e29fa8e5c238"
+    },
+    {
+      "published_path": "lemmas.go",
+      "restored_path": "engine/lemmas.go",
+      "bytes": 5854,
+      "sha256": "a960339fc7a26fb203058da976579633e70bf8b6d7befeb3364b04feed2a7f91"
+    },
+    {
+      "published_path": "lemmas_test.go",
+      "restored_path": "engine/lemmas_test.go",
+      "bytes": 5964,
+      "sha256": "4b54b0665c88ca585c060aa87c0e889d39099983edd79ff62a19384625609d00"
+    },
+    {
+      "published_path": "lexib-verification.json",
+      "restored_path": "docs/lexib-verification.json",
+      "bytes": 3184,
+      "sha256": "84af02528aeed76ae24e787a367c6e66a34cdc8755016ff0a2a6dfbb610ddbfb"
+    },
+    {
+      "published_path": "lexical_corrections.go",
+      "restored_path": "engine/lexical_corrections.go",
+      "bytes": 2271,
+      "sha256": "08259eba49cedeca7ee3469f05fef524966979b707493483035b5d2a7b2b6e93"
+    },
+    {
+      "published_path": "lexical_corrections_test.go",
+      "restored_path": "engine/lexical_corrections_test.go",
+      "bytes": 3833,
+      "sha256": "a7c0b8bae411d01d47c5e64af364a0a309ffd182ce87a53c6ec91dfc1bc4f334"
+    },
+    {
+      "published_path": "linguistic-regression.json",
+      "restored_path": "docs/linguistic-regression.json",
+      "bytes": 1376,
+      "sha256": "6c0eb5afe07e741b937f8c9ee6a3b68e433c492f7604b7684b35bc9181766f94"
+    },
+    {
+      "published_path": "local_data_manifest.json",
+      "restored_path": "tools/local_data_manifest.json",
+      "bytes": 3969,
+      "sha256": "e430874056bd1c9e153fc60dead49c245c49cd6b289c6e3cc78ab6857d335049"
+    },
+    {
+      "published_path": "lsj-pos-provenance (13).json",
+      "restored_path": "web/licenses/lsj-pos-provenance.json",
+      "bytes": 12647,
+      "sha256": "fed4102591c35ba406389a646fb714d6a0805443168d2a235e788b0768bb0bb4"
+    },
+    {
+      "published_path": "lsj-pos-provenance.json",
+      "restored_path": "data/lsj-pos-provenance.json",
+      "bytes": 12647,
+      "sha256": "fed4102591c35ba406389a646fb714d6a0805443168d2a235e788b0768bb0bb4"
+    },
+    {
+      "published_path": "lsj_priority.go",
+      "restored_path": "engine/lsj_priority.go",
+      "bytes": 1816,
+      "sha256": "085c61d012be5043ee5d7bab2c53c625d0c4afc45490a24e5f711ebd2a1f8f8c"
+    },
+    {
+      "published_path": "lsj_priority_test.go",
+      "restored_path": "engine/lsj_priority_test.go",
+      "bytes": 5433,
+      "sha256": "0c72ec2211338ac146599708ed67d196d454c7a0b599d7575630155e837beea8"
+    },
+    {
+      "published_path": "morpheus-pos-provenance (14).json",
+      "restored_path": "web/licenses/morpheus-pos-provenance.json",
+      "bytes": 23512,
+      "sha256": "858eddbe59ef9c19c85d1405282de47518274ecd3eee3b27810bf4066e0ac2c1"
+    },
+    {
+      "published_path": "morpheus-pos-provenance.json",
+      "restored_path": "data/morpheus-pos-provenance.json",
+      "bytes": 23512,
+      "sha256": "858eddbe59ef9c19c85d1405282de47518274ecd3eee3b27810bf4066e0ac2c1"
+    },
+    {
+      "published_path": "morphology_review.go",
+      "restored_path": "engine/morphology_review.go",
+      "bytes": 5178,
+      "sha256": "28b57999762e05c8e743b593c54e0db32c56599493ddb087b24c83c07c33c458"
+    },
+    {
+      "published_path": "morphology_review_test.go",
+      "restored_path": "engine/morphology_review_test.go",
+      "bytes": 2780,
+      "sha256": "73de68e8d3ef904989381271f9293b0ebcc57e547ac0303a86d3b5a5d549cf99"
+    },
+    {
+      "published_path": "orthographic_hierarchy_test.go",
+      "restored_path": "engine/orthographic_hierarchy_test.go",
+      "bytes": 7060,
+      "sha256": "4c798c8d8c74c81e42ae35937634df58a1845bca2c908a55431ebc34dc534d2d"
+    },
+    {
+      "published_path": "pagination_test.go",
+      "restored_path": "engine/pagination_test.go",
+      "bytes": 4346,
+      "sha256": "8a1d7acd1316eec4adbc33bce7406863598526ab1a335fa4320bfc3ad21b4117"
+    },
+    {
+      "published_path": "parts_of_speech.go",
+      "restored_path": "engine/parts_of_speech.go",
+      "bytes": 9283,
+      "sha256": "5f1eabafa49a2eda1c873261bcc55148fa34183fcf8d4f4c25d840670de63c95"
+    },
+    {
+      "published_path": "parts_of_speech_extended_test.go",
+      "restored_path": "engine/parts_of_speech_extended_test.go",
+      "bytes": 6382,
+      "sha256": "23269956e4c2b92b2e2edc36ea28eaaf88ebdfd3a25773b5aefa0481813b36f6"
+    },
+    {
+      "published_path": "parts_of_speech_test.go",
+      "restored_path": "engine/parts_of_speech_test.go",
+      "bytes": 10098,
+      "sha256": "f87e4361ab3cd2a6923cfa7d8e5dd88600e3ed0d97906fb1432a352d193dcefb"
+    },
+    {
+      "published_path": "phonetic_index_test.go",
+      "restored_path": "engine/phonetic_index_test.go",
+      "bytes": 8923,
+      "sha256": "c7f182bc0b957a432bdb086451653f517a4b4848c82ed9d1d0371b25c68b5410"
+    },
+    {
+      "published_path": "platform_other.go",
+      "restored_path": "platform_other.go",
+      "bytes": 400,
+      "sha256": "6c8b70cb557ee4368b90cf70d46762503d80bdd7d1490c79dc9fd93505da1fe0"
+    },
+    {
+      "published_path": "platform_windows.go",
+      "restored_path": "platform_windows.go",
+      "bytes": 1243,
+      "sha256": "70c247b08816cbd69f9f234f64f3cced2c5d648ede6e2c5acc61bef5d4b9b1ad"
+    },
+    {
+      "published_path": "provenance (15).json",
+      "restored_path": "web/licenses/provenance.json",
+      "bytes": 7182,
+      "sha256": "520f6afca4b74cd9ef0a4f61b8eef1b9aad4380d636d0a37ef1a8340055b98f5"
+    },
+    {
+      "published_path": "provenance.json",
+      "restored_path": "data/provenance.json",
+      "bytes": 7182,
+      "sha256": "520f6afca4b74cd9ef0a4f61b8eef1b9aad4380d636d0a37ef1a8340055b98f5"
+    },
+    {
+      "published_path": "public-release-sha256.txt",
+      "restored_path": "docs/public-release-sha256.txt",
+      "bytes": 90,
+      "sha256": "756751f70acfdafbd6615caa459b6c01906b0972b4b1e64b1d5d58cec056c46d"
+    },
+    {
+      "published_path": "public-verification.json",
+      "restored_path": "docs/public-verification.json",
+      "bytes": 1327,
+      "sha256": "50f5e3d7ec67451f2a77a6f5b0cc67984b8cc1088a50063652fbec59da1004ef"
+    },
+    {
+      "published_path": "recovery.go",
+      "restored_path": "engine/recovery.go",
+      "bytes": 19512,
+      "sha256": "a1ec256dd73e5f9d0455f8a968ab610414157ce469dcbd5620e5af39445aeb5b"
+    },
+    {
+      "published_path": "recovery_test.go",
+      "restored_path": "engine/recovery_test.go",
+      "bytes": 16542,
+      "sha256": "44b9698363255b44c91f6b7bee6b7a5bafd50334d5846f2205f9fc4a781e6096"
+    },
+    {
+      "published_path": "revised_20261211_test.go",
+      "restored_path": "engine/revised_20261211_test.go",
+      "bytes": 1072,
+      "sha256": "f9bb014b89292f83e97b96d5475e31508e9577c069ab4d14af7eb3efe9d2eee7"
+    },
+    {
+      "published_path": "rules.md",
+      "restored_path": "docs/rules.md",
+      "bytes": 4812,
+      "sha256": "a3809e5bda3a444f63ba9c9bbffe9339ea984bc316fd09bf519dd58440c528ea"
+    },
+    {
+      "published_path": "rules_test.go",
+      "restored_path": "engine/rules_test.go",
+      "bytes": 11479,
+      "sha256": "be617e66e9bc77caedc46abaf6c81a88c921d895623652d80e56d9e394833cee"
+    },
+    {
+      "published_path": "runtime_data.go",
+      "restored_path": "runtime_data.go",
+      "bytes": 883,
+      "sha256": "325231a42b29108f274eaf57fe3689e09d0af429b922a77e1af46c1f6ddc8810"
+    },
+    {
+      "published_path": "runtime_data_embedded.go",
+      "restored_path": "runtime_data_embedded.go",
+      "bytes": 349,
+      "sha256": "1b81d7f96951bbfc964d9f0952cc01fb3a606e577455cc76bc0de5fe773fc9f7"
+    },
+    {
+      "published_path": "runtime_data_external.go",
+      "restored_path": "runtime_data_external.go",
+      "bytes": 103,
+      "sha256": "ffcc48c09ce0d12637b2957567f0cf2f50893726403f49c08382e33c1c7580ae"
+    },
+    {
+      "published_path": "server.go",
+      "restored_path": "server.go",
+      "bytes": 11397,
+      "sha256": "cb1e8180b7dc9624e68dcffe9e42b9e7493d3827b0b68acb85512ad0d77a9da9"
+    },
+    {
+      "published_path": "signs.go",
+      "restored_path": "engine/signs.go",
+      "bytes": 18514,
+      "sha256": "8787490e47b55fd160546669d99e2bb8a17d319309b2f7edc0898d59e2a6563d"
+    },
+    {
+      "published_path": "spelling.go",
+      "restored_path": "engine/spelling.go",
+      "bytes": 26322,
+      "sha256": "084049586042e8ed0238e8933bf32d99890a26be55fdbab949853e1a09be57d9"
+    },
+    {
+      "published_path": "statistics.go",
+      "restored_path": "engine/statistics.go",
+      "bytes": 2678,
+      "sha256": "cbe8bbf2271c3656252a55ca6b32faab555ac9982205f6529fbaea392527f3be"
+    },
+    {
+      "published_path": "statistics_test.go",
+      "restored_path": "engine/statistics_test.go",
+      "bytes": 5763,
+      "sha256": "6077e82e2c8d226b2b9ce3d748a9f0c3833f72dbb92d62d04f4d7dda5ea1cfbc"
+    },
+    {
+      "published_path": "styles.css",
+      "restored_path": "web/styles.css",
+      "bytes": 56136,
+      "sha256": "867a2ae83204f6d658f2f2adec51b777cfbd458cbb4e8ed2463607b8d52223c2"
+    },
+    {
+      "published_path": "supplementary_glide_output_test.go",
+      "restored_path": "engine/supplementary_glide_output_test.go",
+      "bytes": 911,
+      "sha256": "dd0ce84a22f00029d2e3092eccb13319e087fd2a4c6811d9ea755f2c16129754"
+    },
+    {
+      "published_path": "supplied_rules_contract_test.go",
+      "restored_path": "engine/supplied_rules_contract_test.go",
+      "bytes": 8178,
+      "sha256": "3f0662e622b99288c3c5a13541662c4d2544bf39fff2a8fc7aceb55bfe2844c6"
+    },
+    {
+      "published_path": "verify_english_api.py",
+      "restored_path": "tools/verify_english_api.py",
+      "bytes": 2302,
+      "sha256": "e08f755c81a78be75b917f6a9b954ddfa3af3a5d1ff8eb618de2e06cda0d6480"
+    },
+    {
+      "published_path": "verify_release_api.py",
+      "restored_path": "tools/verify_release_api.py",
+      "bytes": 39257,
+      "sha256": "da355b2a857cc92dce187d271b816967871de992900de3fd3dbfdb8f8d0e4134"
+    }
+  ],
+  "restored_file_count": 97,
+  "executable": {
+    "file": "LexiB-1.6.5-English.exe",
+    "size": 40257024,
+    "sha256": "adce20066eaadb0976e380875f7199b38b4321c3cc453b42b41b972ba9faca73",
+    "matches_expected": true
+  },
+  "extracted_data": [
+    {
+      "file": "data/lexicon.json.gz",
+      "size": 28378990,
+      "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a"
+    },
+    {
+      "file": "data/lsj-pos.json.gz",
+      "size": 327682,
+      "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9"
+    },
+    {
+      "file": "data/morpheus-pos.json.gz",
+      "size": 443521,
+      "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab"
+    },
+    {
+      "file": "data/hesychius.json.gz",
+      "size": 4377874,
+      "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4"
+    }
+  ]
+}

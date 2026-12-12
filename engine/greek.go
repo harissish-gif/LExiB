@@ -265,6 +265,17 @@ func greekFromPhonemes(s string) string {
 				series = []string{"τ", "δ", "θ"}
 			}
 			v = series[map[rune]int{'q': 0, 'Q': 1, 'F': 2}[r]]
+			// The new terminal /kʷs/ is an atomic labiovelar plus s. Apply
+			// the same local q reflex before rendering Greek ξ/ψ, without
+			// treating its superscript w as an independently deletable glide.
+			if r == 'q' && next == 's' {
+				if v == "κ" {
+					v = "ξ"
+				} else if v == "π" {
+					v = "ψ"
+				}
+				i++
+			}
 		case 'h':
 			v = "ͱ"
 		case 'j':

@@ -1,0 +1,402 @@
+{
+  "application": "LexiB",
+  "version": "1.6.6-en-public",
+  "date": "2026-12-12",
+  "passed": true,
+  "specification": {
+    "filename": "LexiB_Complete 1.6.6.docx",
+    "sha256": "fe23c5d37871ebdea2aa7d72309dd0bc69c40970c6dd98c019ee09ce4f27f264",
+    "sections": [
+      "§2 phonetic table",
+      "§5 formal representation and reconstruction"
+    ]
+  },
+  "windowsBinary": {
+    "application": "LexiB",
+    "version": "1.6.6-en-public",
+    "filename": "LexiB-1.6.6-English.exe",
+    "bytes": 40259584,
+    "sha256": "e5aeeab4390ac536ace1a4e48e8bf71e5faf20bd3bdff07e7e02023d197ad8ee",
+    "target": "Windows x64 GUI",
+    "compiler": "Go 1.23.2",
+    "machine": "0x8664",
+    "optionalHeaderMagic": "0x20b",
+    "subsystem": 2,
+    "embeddedPublicData": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 9370752,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4221600,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4549312,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4992864,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ],
+    "productionInputsVerified": true,
+    "nativeWindowsExecution": false
+  },
+  "unitTests": {
+    "exit_code": 0,
+    "duration_seconds": 4.825,
+    "passed_test_events": 657,
+    "passed_top_level_tests": 88,
+    "failed_tests": [],
+    "skipped_test_events": [
+      "TestLemmaBeekesReviewedCorpus"
+    ]
+  },
+  "goVet": {
+    "exitCode": 0,
+    "passed": true
+  },
+  "api": {
+    "passed": true,
+    "assertions": 30667,
+    "apiRequests": 90,
+    "elapsedSeconds": 31.093,
+    "report": "api-verification-1.6.6.json",
+    "cases": [
+      {
+        "input": "pa-ta",
+        "matches": 246,
+        "lemmas": 89,
+        "doubtful": 0
+      },
+      {
+        "input": "pe-ma",
+        "matches": 24,
+        "lemmas": 12,
+        "doubtful": 0
+      },
+      {
+        "input": "wa-tu",
+        "matches": 7,
+        "lemmas": 6,
+        "doubtful": 0
+      },
+      {
+        "input": "o-ka",
+        "matches": 155,
+        "lemmas": 54,
+        "doubtful": 26
+      },
+      {
+        "input": "a-ko-ro",
+        "matches": 181,
+        "lemmas": 58,
+        "doubtful": 0
+      },
+      {
+        "input": "i-je-ro",
+        "matches": 53,
+        "lemmas": 16,
+        "doubtful": 0
+      },
+      {
+        "input": "a-ja",
+        "matches": 31,
+        "lemmas": 12,
+        "doubtful": 4
+      },
+      {
+        "input": "e-qe-ta",
+        "matches": 281,
+        "lemmas": 95,
+        "doubtful": 14
+      },
+      {
+        "input": "e-ke-qe",
+        "matches": 189,
+        "lemmas": 78,
+        "doubtful": 32
+      },
+      {
+        "input": "ti-ri-po",
+        "matches": 41,
+        "lemmas": 12,
+        "doubtful": 0
+      },
+      {
+        "input": "a",
+        "matches": 149,
+        "lemmas": 102,
+        "doubtful": 58
+      },
+      {
+        "input": "e",
+        "matches": 135,
+        "lemmas": 80,
+        "doubtful": 54
+      },
+      {
+        "input": "pa",
+        "matches": 186,
+        "lemmas": 75,
+        "doubtful": 0
+      },
+      {
+        "input": "pe",
+        "matches": 101,
+        "lemmas": 49,
+        "doubtful": 0
+      },
+      {
+        "input": "au",
+        "matches": 8,
+        "lemmas": 4,
+        "doubtful": 0
+      },
+      {
+        "input": "a-u",
+        "matches": 11,
+        "lemmas": 7,
+        "doubtful": 4
+      },
+      {
+        "input": "e-u",
+        "matches": 14,
+        "lemmas": 11,
+        "doubtful": 12
+      },
+      {
+        "input": "o",
+        "matches": 134,
+        "lemmas": 95,
+        "doubtful": 76
+      },
+      {
+        "input": "to-ra",
+        "matches": 41,
+        "lemmas": 17,
+        "doubtful": 2
+      },
+      {
+        "input": "to-ra-ka",
+        "matches": 20,
+        "lemmas": 7,
+        "doubtful": 0
+      }
+    ]
+  },
+  "recovery": {
+    "input": "a-?-ta",
+    "completions": 73,
+    "matches": 2235,
+    "lemmas": 661
+  },
+  "diagramRenderer": {
+    "node": {
+      "method": "Actual functions sliced from web/app.js and evaluated by Node; synthetic diagram data; actual renderDiagram and exportDiagram paths exercised.",
+      "cases": [
+        {
+          "term": "pa-ta",
+          "newYLines": [
+            "r n s ns ks ps",
+            "kʷs ∅"
+          ],
+          "oldYLines": [
+            "r n s ns ∅"
+          ],
+          "newDimensions": {
+            "width": 1152,
+            "height": 346
+          },
+          "oldDimensions": {
+            "width": 1108,
+            "height": 346
+          },
+          "exportFilename": "lexib-diagram-pa-ta.svg",
+          "mime": "image/svg+xml;charset=utf-8",
+          "displayEqualsExport": true
+        },
+        {
+          "term": "a-ko-ro",
+          "newYLines": [
+            "r n s ns ks ps",
+            "kʷs ∅"
+          ],
+          "oldYLines": [
+            "r n s ns ∅"
+          ],
+          "newDimensions": {
+            "width": 1306,
+            "height": 346
+          },
+          "oldDimensions": {
+            "width": 1262,
+            "height": 346
+          },
+          "exportFilename": "lexib-diagram-a-ko-ro.svg",
+          "mime": "image/svg+xml;charset=utf-8",
+          "displayEqualsExport": true
+        }
+      ]
+    },
+    "inkscape": {
+      "renderer": "Inkscape with installed fonts on Linux",
+      "browser_status": "Installed Chromium launcher could not start because its underlying /usr/lib/chromium/chromium executable is absent. No browser or native Windows execution is claimed.",
+      "fixtures": "Synthetic revised pa-ta and a-ko-ro slots passed to the actual web/app.js SVG renderer and export functions.",
+      "cases": [
+        {
+          "term": "pa-ta",
+          "all_text_within_svg": true,
+          "all_slot_text_within_boxes": true,
+          "Y": {
+            "label": "Y",
+            "box": {
+              "x": 944.0,
+              "y": 54.0,
+              "width": 188.0,
+              "height": 164.0
+            },
+            "texts": [
+              {
+                "text": "Y",
+                "bounds": [
+                  1025.34,
+                  85.4805,
+                  25.3516,
+                  27.5195
+                ],
+                "contained": true
+              },
+              {
+                "text": "r n s ns ks ps",
+                "bounds": [
+                  957.849,
+                  152.334,
+                  161.145,
+                  21.439
+                ],
+                "contained": true
+              },
+              {
+                "text": "kʷs ∅",
+                "bounds": [
+                  1009.31,
+                  179.334,
+                  57.1968,
+                  16.8906
+                ],
+                "contained": true
+              }
+            ]
+          },
+          "svg_width": 1152.0,
+          "svg_height": 346.0,
+          "responsive_css": "7-slot pa-ta preserves min-width 820px and horizontal scrolling; 8-slot a-ko-ro keeps intrinsic width and horizontal scrolling."
+        },
+        {
+          "term": "a-ko-ro",
+          "all_text_within_svg": true,
+          "all_slot_text_within_boxes": true,
+          "Y": {
+            "label": "Y",
+            "box": {
+              "x": 1098.0,
+              "y": 54.0,
+              "width": 188.0,
+              "height": 164.0
+            },
+            "texts": [
+              {
+                "text": "Y",
+                "bounds": [
+                  1179.34,
+                  85.4805,
+                  25.3516,
+                  27.5195
+                ],
+                "contained": true
+              },
+              {
+                "text": "r n s ns ks ps",
+                "bounds": [
+                  1111.85,
+                  152.334,
+                  161.145,
+                  21.439
+                ],
+                "contained": true
+              },
+              {
+                "text": "kʷs ∅",
+                "bounds": [
+                  1163.31,
+                  179.334,
+                  57.1968,
+                  16.8906
+                ],
+                "contained": true
+              }
+            ]
+          },
+          "svg_width": 1306.0,
+          "svg_height": 346.0,
+          "responsive_css": "7-slot pa-ta preserves min-width 820px and horizontal scrolling; 8-slot a-ko-ro keeps intrinsic width and horizontal scrolling."
+        }
+      ]
+    },
+    "nativeBrowserTest": false
+  },
+  "dictionaryCounts": {
+    "lsjEntries": 116497,
+    "morpheusForms": 1023611,
+    "morpheusUniqueForms": 911835,
+    "indexedFormLemmaPairs": 1161272,
+    "spellingKeys": 10058,
+    "hesychiusEntries": 50768,
+    "hesychiusForms": 50768,
+    "hesychiusIndexedForms": 22278,
+    "hesychiusLookupOnlyForms": 15316,
+    "hesychiusExcludedByLSJEntries": 13174,
+    "hesychiusExcludedByLSJForms": 13174,
+    "hesychiusAvailableEntries": 37594,
+    "hesychiusAvailableForms": 37594
+  },
+  "dataExtractionVerified": true,
+  "publicDataOnly": true,
+  "privateBeekesDataIncluded": false,
+  "productionInputsUnchangedSinceCompilation": true,
+  "changedBaselineFiles": [
+    "README.md",
+    "web/app.js",
+    "engine/diagram.go",
+    "engine/diagram_test.go",
+    "engine/engine.go",
+    "engine/greek.go",
+    "web/index.html",
+    "tools/local_data_manifest.json",
+    "docs/rules.md",
+    "server.go",
+    "engine/signs.go",
+    "engine/spelling.go",
+    "engine/supplied_rules_contract_test.go"
+  ],
+  "limitations": [
+    "Windows x64 GUI executable cross-compiled; not launched on native Windows.",
+    "Runtime and HTTP verification used the corresponding Linux build.",
+    "SVG rendering/export and geometry checked on Linux; a browser-responsive UI test was not performed.",
+    "The optional test requiring the private Beekes corpus was skipped; the public edition does not include that corpus."
+  ]
+}

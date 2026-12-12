@@ -130,5 +130,38 @@
         "private": false
       }
     ]
+  },
+  "e5aeeab4390ac536ace1a4e48e8bf71e5faf20bd3bdff07e7e02023d197ad8ee": {
+    "bytes": 40259584,
+    "blocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 9370752,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4221600,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4549312,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 4992864,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ]
   }
 }

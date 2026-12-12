@@ -38,8 +38,8 @@ func TestDiagramReferencePaTa(t *testing.T) {
 	// Check by position: both A slots must be present and correct despite
 	// sharing the same display label.
 	for index, want := range [][]string{
-		{"s", "∅"}, {"p", "b", "pʰ"}, {"a", "ā", "ai", "au"},
-		{"r", "l", "m", "n", "s", "w", "j", "z", "same C", "∅"}, {"t", "tʰ"}, {"a", "ā", "ai", "au"}, {"r", "n", "s", "ns", "∅"},
+		{"s", "∅"}, {"p", "b", "pʰ"}, {"a", "ā", "ai"},
+		{"r", "l", "m", "n", "s", "w", "j", "z", "same C", "∅"}, {"t", "tʰ"}, {"a", "ā", "ai"}, {"r", "n", "s", "ns", "ks", "ps", "kʷs", "∅"},
 	} {
 		if got := d.Slots[index].Values; !reflect.DeepEqual(got, want) {
 			t.Errorf("slot %d (%s) values = %v, want %v", index, d.Slots[index].Label, got, want)
@@ -67,7 +67,7 @@ func TestDiagramConsonantAndVowelConstraints(t *testing.T) {
 		{"ra", "R", []string{"r", "l"}},
 		{"u", "U", []string{"u", "ū"}},
 		{"i", "I", []string{"i", "ī"}},
-		{"e", "E", []string{"e", "ē", "ei", "eu"}},
+		{"e", "E", []string{"e", "ē", "ei"}},
 	} {
 		t.Run(tc.word, func(t *testing.T) {
 			if got := diagramSlot(t, diagramFor(t, tc.word, false), tc.label).Values; !reflect.DeepEqual(got, tc.want) {

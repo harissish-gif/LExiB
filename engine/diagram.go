@@ -150,11 +150,16 @@ func buildDiagram(tokens []Sign, experimental bool) Diagram {
 	if omitted > 0 {
 		d.Slots = append(d.Slots, DiagramSlot{Label: "…", Kind: "unknown", Values: []string{fmt.Sprintf("%d more signs", omitted)}, Note: "The rest of the input is retained in the transliteration field."})
 	} else if len(phones[len(phones)-1]) > 0 {
-		d.Slots = append(d.Slots, DiagramSlot{Label: "Y", Kind: "optional", Values: []string{"r", "n", "s", "ns", "∅"}, Optional: true, Rules: []string{"6"}, Note: "Final consonants that may be unwritten. ∅ denotes absence of a final consonant."})
+		values := make([]string, 0, len(unwrittenFinalElements)+1)
+		for _, tail := range unwrittenFinalElements {
+			values = append(values, displayPhonemes(tail))
+		}
+		values = append(values, "∅")
+		d.Slots = append(d.Slots, DiagramSlot{Label: "Y", Kind: "optional", Values: values, Optional: true, Rules: []string{"6"}, Note: "One wholly unwritten final element: r, n, s, ns, ks, ps or kʷs. kʷ is one labiovelar consonant. ∅ denotes no final element. A written final stop with an auxiliary vowel is checked separately."})
 	}
 	d.Notes = append(d.Notes,
 		"Summary of options, not an exhaustive reconstruction list. Options are not freely combined; each candidate word is checked against the rules.",
-		"∅ = absence. Quantity and accent are not marked. ai/ei/oi and au/eu/ou follow the revised table. i is usually omitted; u is usually written but may also be omitted. ā can correspond to Greek η.",
+		"∅ = absence. Quantity and accent are not marked. The 1.6.6 table permits ai/ei/oi and ou in ordinary a/e/o signs. au requires its dedicated au/a₄ sign or an explicitly written sequence; eu requires an explicitly written sequence. ā can correspond to Greek η.",
 		"Auxiliary vowels may be silent only in permitted clusters with the appropriate vowel (rules 6–7). vᵦ → ∅ indicates only a possible auxiliary vowel: copy the following real vowel, u before w, or copy the preceding vowel in final stop+s. h and special values are checked separately.",
 	)
 	if d.Status == "blocked" && omitted == 0 {
@@ -269,7 +274,10 @@ func diagramVowel(v byte) DiagramSlot {
 	values := []string{string(v), displayPhonemes(strings.ToUpper(string(v)))}
 	rules := []string{"1", "2"}
 	if strings.ContainsRune("aeo", rune(v)) {
-		values = append(values, string(v)+"i", string(v)+"u")
+		values = append(values, string(v)+"i")
+		if v == 'o' {
+			values = append(values, "ou")
+		}
 		rules = append(rules, "4")
 	}
 	return DiagramSlot{

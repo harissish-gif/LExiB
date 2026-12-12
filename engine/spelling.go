@@ -137,6 +137,51 @@ func endVowel(s string) byte {
 	return 0
 }
 
+// The 1.6.6 table retains unwritten i in ai/ei/oi, but permits unwritten
+// diphthongal u only in ou. Dedicated au/a4 and explicitly written a-u/e-u
+// sequences are handled by their own sign-consuming transitions.
+func omittedDiphthongElement(p string, i int) bool {
+	if i <= 0 || i >= len(p) {
+		return false
+	}
+	switch p[i] {
+	case 'i', 'I':
+		return strings.ContainsRune("aeo", rune(vowel(p[i-1])))
+	case 'u', 'U':
+		return vowel(p[i-1]) == 'o'
+	}
+	return false
+}
+
+func diphthongOmissionRule(c byte) Rule {
+	if c == 'u' || c == 'U' {
+		return rule("4", "The second /u/ of /ou/ may be unwritten under the 1.6.6 table; /au/ and /eu/ require explicit notation.")
+	}
+	return rule("4", "The second /i/ of a diphthong may be omitted.")
+}
+
+// One indivisible, wholly unwritten final element Y. q is the internal
+// single-phoneme code for voiceless /kʷ/, not k followed by a free w glide.
+// Do not use consonant classes here: gs, kʰs, bs, pʰs, gʷs and kʷʰs are
+// not additional Y alternatives. A written final stop has its separate rule.
+var unwrittenFinalElements = []string{"r", "n", "s", "ns", "ks", "ps", "qs"}
+
+func unwrittenFinalCost(tail string) (int, bool) {
+	for _, candidate := range unwrittenFinalElements {
+		if candidate == tail {
+			switch candidate {
+			case "ns":
+				return 5, true
+			case "ks", "ps", "qs":
+				return 12, true
+			default:
+				return 3, true
+			}
+		}
+	}
+	return 0, false
+}
+
 // primaryKey is a retrieval index only. It deliberately collapses some spelling
 // variants; matchTokens subsequently verifies every retrieved candidate with
 // the original phonemes and original signs, including supplementary values.
@@ -160,7 +205,7 @@ func primaryKey(raw string) string {
 		if i+1 < len(p) && omitBefore(c, p[i+1]) && (hasPreviousSound(p, i) || c == 's' && stop(p[i+1])) {
 			continue
 		}
-		if (c == 'i' || c == 'I' || c == 'u' || c == 'U') && i > 0 && strings.ContainsRune("aeo", rune(vowel(p[i-1]))) {
+		if omittedDiphthongElement(p, i) {
 			continue
 		}
 		if v := vowel(c); v != 0 {
@@ -255,7 +300,11 @@ func retrievalShape(key string) string {
 }
 func shortFinalKey(raw, key string) string {
 	p := units(raw)
-	if len(p) < 2 || p[len(p)-1] != 's' || !strings.ContainsRune("kpq", rune(consonant(p[len(p)-2]))) {
+	if len(p) < 2 {
+		return ""
+	}
+	tail := p[len(p)-2:]
+	if tail != "ks" && tail != "ps" && tail != "qs" {
 		return ""
 	}
 	return primaryKey(p[:len(p)-2])
@@ -295,12 +344,28 @@ func queryKeys(labels []string) ([]string, bool) {
 		variants = next
 	}
 	all := map[string]bool{}
+	type normalizationState struct {
+		position int
+		prefix   string
+	}
+	var normalized map[normalizationState]bool
 	var normalize func([]string, int, []string)
 	normalize = func(t []string, i int, out []string) {
 		if len(all) >= max {
 			cut = true
 			return
 		}
+		// Canonicalization changes only vowels or j/w, all discarded by
+		// retrievalShape. For this fixed variant, subsequent branches depend
+		// on t and i, never on out: equal emitted consonant shapes therefore
+		// have exactly the same ordered suffix keys. Memoizing this state
+		// removes duplicate r/l and lost-glide paths without changing the
+		// traversal of distinct keys, the original cap check or cut flag.
+		st := normalizationState{i, retrievalShape(strings.Join(out, "-"))}
+		if normalized[st] {
+			return
+		}
+		normalized[st] = true
 		if i == len(t) {
 			all[retrievalShape(canonicalTokens(out))] = true
 			return
@@ -332,6 +397,7 @@ func queryKeys(labels []string) ([]string, bool) {
 		normalize(t, i+1, append(append([]string{}, out...), t[i]))
 	}
 	for _, v := range variants {
+		normalized = map[normalizationState]bool{}
 		normalize(v, 0, nil)
 	}
 	out := make([]string, 0, len(all))
@@ -578,6 +644,20 @@ func matchTokens(raw string, labels []string, experimental bool) ([]Rule, float6
 				best = solution{ok: true, cost: s.cost + cost, rules: rr}
 			}
 		}
+		if j == len(labels) {
+			// Once all written signs are consumed, Y is one complete choice.
+			// Generic internal omission or gemination must not construct an
+			// unlisted tail (e.g. n+ks, r+ps or s+s). A final diphthong can
+			// still finish its vowel before the indivisible terminal choice.
+			if cost, ok := unwrittenFinalCost(p[i:]); ok {
+				try(len(p), j, cost, rule("6", "Final /"+displayPhonemes(p[i:])+"/ is one wholly unwritten Y element under the 1.6.6 scheme."))
+			}
+			if omittedDiphthongElement(p, i) {
+				try(i+1, j, 4, diphthongOmissionRule(p[i]))
+			}
+			memo[st] = best
+			return best
+		}
 		// A lost initial w of a written wr cluster leaves its auxiliary vowel
 		// unpronounced too. The following sign must still realize the liquid.
 		if j+1 < len(labels) {
@@ -619,18 +699,8 @@ func matchTokens(raw string, labels []string, experimental bool) ([]Rule, float6
 		if i+1 < len(p) && c == p[i+1] && consonant(c) != 0 {
 			try(i+1, j, 4, rule("3", "A geminate consonant is written like a single consonant."))
 		}
-		if (c == 'i' || c == 'I' || c == 'u' || c == 'U') && i > 0 && strings.ContainsRune("aeo", rune(vowel(p[i-1]))) {
-			detail := "The second /i/ of a diphthong may be omitted."
-			if c == 'u' || c == 'U' {
-				detail = "/u/ of au/eu/ou is usually written, but omission is allowed by the revised phonetic table."
-			}
-			try(i+1, j, 4, rule("4", detail))
-		}
-		if i == len(p)-1 && strings.ContainsRune("rns", rune(c)) {
-			try(i+1, j, 3, rule("6", "Final /"+string(c)+"/ is omitted."))
-		}
-		if i == len(p)-2 && c == 'n' && p[i+1] == 's' {
-			try(i+2, j, 5, rule("6", "Final /ns/ is not marked."))
+		if omittedDiphthongElement(p, i) {
+			try(i+1, j, 4, diphthongOmissionRule(c))
 		}
 		if i+1 < len(p) && omitBefore(c, p[i+1]) && (hasPreviousSound(p, i) || c == 's' && stop(p[i+1])) {
 			if !hasPreviousSound(p, i) {
@@ -644,9 +714,6 @@ func matchTokens(raw string, labels []string, experimental bool) ([]Rule, float6
 			if gc, gv, ok := tokenCV(labels[j]); ok && gc == 'w' && omitBefore(c, gc) && sourceVowelMatches(p[i+1], gv) {
 				try(i+1, j, 9, rule("7", "Omission of /"+displayPhonemes(string(c))+"/ before written /"+string(gc)+"/, which is lost in the Greek equivalent."))
 			}
-		}
-		if i == len(p)-2 && p[i+1] == 's' && strings.ContainsRune("kpq", rune(consonant(c))) {
-			try(i+2, j, 12, rule("6", "Shorter spelling omitting an entire final stop + /s/ cluster; the stop belongs to k/p/q, as in the revised scheme."))
 		}
 		if j < len(labels) {
 			label := labels[j]
