@@ -76,8 +76,8 @@ jobs:
                       return None
                   raise
 
-          def download(path, target):
-              with open_api(path, binary=True) as response, target.open("wb") as handle:
+          def download(path, target, binary=False):
+              with open_api(path, binary=binary) as response, target.open("wb") as handle:
                   shutil.copyfileobj(response, handle, 1024 * 1024)
 
           def check(condition, message):
@@ -157,7 +157,7 @@ jobs:
                       check(asset["digest"] == "sha256:" + SHA, "Uploaded asset checksum mismatch; draft remains unpublished")
                   else:
                       verified = temporary / "uploaded.exe"
-                      download("/releases/assets/" + str(asset["id"]), verified)
+                      download("/releases/assets/" + str(asset["id"]), verified, binary=True)
                       check(verified.stat().st_size == SIZE and hashlib.sha256(verified.read_bytes()).hexdigest() == SHA,
                             "Uploaded asset verification failed; draft remains unpublished")
                   check_tag(api("/git/ref/tags/" + TAG))
