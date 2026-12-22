@@ -1,0 +1,183 @@
+name: Publish verified LexiB 1.6.7 executable
+
+on:
+  push:
+    branches: [publish/lexib-1.6.7-20261222]
+    paths: [.github/workflows/publish-1.6.7.yml]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: lexib-publish-1.6.7
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'harissish-gif/LExiB' && github.ref == 'refs/heads/publish/lexib-1.6.7-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      release_url: ${{ steps.publish.outputs.release_url }}
+      executable_url: ${{ steps.publish.outputs.executable_url }}
+    steps:
+      - name: Publish the existing verified executable
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil, tempfile, urllib.error, urllib.parse, urllib.request, zipfile
+
+          REPO, TAG = "harissish-gif/LExiB", "v1.6.7"
+          NAME, SIZE = "LexiB-1.6.7-English.exe", 40272896
+          SHA = "616492a233845ca8d201eeb65a9ca2747e92fcf25917dbee588b87040396ffbe"
+          SOURCE = "0e516a7d0f922b8f7deef299381adb24d8d6f116cf3e4520a246a7e342a9fa81"
+          WORD = "ee336d88c72ca2a394781db18d4b5dca0683ce07ae9526dc4b44b6e508064c47"
+          RUN, ARTIFACT = 51124105982, 17574429676
+          BUILD = "4bccddb7002988a6cf4a98f5b61329790df0bfed4a7fce60e10fce18bd120367"
+          ZIP_SHA = "bd0c1952eb625128edc94ebcd4d962464b8226bba91c9731c77c0f7db720f81f"
+
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if req.get_method() not in ("GET", "HEAD") or urllib.parse.urlsplit(newurl).scheme != "https":
+                      raise RuntimeError("Unexpected redirect; operation stopped")
+                  redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+                  redirected.remove_header("Authorization")
+                  redirected.remove_header("Cookie")
+                  return redirected
+
+          opener = urllib.request.build_opener(SafeRedirect())
+
+          def open_api(path, method="GET", payload=None, binary=False, upload=False):
+              host = "uploads.github.com" if upload else "api.github.com"
+              headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                         "Accept": "application/octet-stream" if binary else "application/vnd.github+json",
+                         "X-GitHub-Api-Version": "2022-11-28",
+                         "User-Agent": "LexiB-verified-release"}
+              if isinstance(payload, dict):
+                  payload = json.dumps(payload).encode()
+                  headers["Content-Type"] = "application/json"
+              elif payload is not None:
+                  headers["Content-Type"] = "application/octet-stream"
+              request = urllib.request.Request("https://" + host + "/repos/" + REPO + path,
+                                               data=payload, headers=headers, method=method)
+              return opener.open(request, timeout=180)
+
+          def api(path, method="GET", payload=None, missing=False, upload=False):
+              try:
+                  with open_api(path, method, payload, upload=upload) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  if missing and error.code == 404:
+                      return None
+                  raise
+
+          def download(path, target):
+              with open_api(path, binary=True) as response, target.open("wb") as handle:
+                  shutil.copyfileobj(response, handle, 1024 * 1024)
+
+          def check(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+
+          def check_tag(ref):
+              check(ref["object"]["type"] == "commit" and ref["object"]["sha"] == SOURCE,
+                    "The existing tag does not point directly to the approved source; no overwrite allowed")
+
+          def publish():
+              tag = api("/git/ref/tags/" + TAG, missing=True)
+              if tag is not None:
+                  check_tag(tag)
+              page = 1
+              while True:
+                  releases = api("/releases?per_page=100&page=" + str(page))
+                  check(not any(item["tag_name"] == TAG for item in releases),
+                        "A release or draft for v1.6.7 already exists; inspect it before continuing")
+                  if len(releases) < 100:
+                      break
+                  page += 1
+
+              run = api("/actions/runs/" + str(RUN))
+              check(run["status"] == "completed" and run["conclusion"] == "success" and run["head_sha"] == BUILD,
+                    "The selected build run is not the approved successful run")
+              artifact = api("/actions/artifacts/" + str(ARTIFACT))
+              check(artifact["name"] == "lexib-1.6.7-delivery" and not artifact["expired"]
+                    and artifact["workflow_run"]["id"] == RUN and artifact["workflow_run"]["head_sha"] == BUILD,
+                    "The selected artifact does not belong to the approved build")
+
+              with tempfile.TemporaryDirectory(prefix="lexib-publish-") as directory:
+                  temporary = pathlib.Path(directory)
+                  archive, exe = temporary / "delivery.zip", temporary / NAME
+                  download("/actions/artifacts/" + str(ARTIFACT) + "/zip", archive)
+                  check(hashlib.sha256(archive.read_bytes()).hexdigest() == ZIP_SHA, "Artifact ZIP checksum mismatch")
+                  with zipfile.ZipFile(archive) as zipped:
+                      check(zipped.namelist().count(NAME) == 1 and zipped.getinfo(NAME).file_size == SIZE,
+                            "Unexpected executable entry in the artifact")
+                      with zipped.open(NAME) as source, exe.open("wb") as output:
+                          shutil.copyfileobj(source, output, 1024 * 1024)
+                      report = json.loads(zipped.read("verification/delivery-build.json"))
+                  check(exe.stat().st_size == SIZE and hashlib.sha256(exe.read_bytes()).hexdigest() == SHA,
+                        "Executable checksum or size mismatch")
+                  check(report["status"] == "passed" and report["sourceCommit"] == SOURCE
+                        and report["sourceDocumentSHA256"] == WORD and str(report["workflowRunId"]) == str(RUN),
+                        "Delivery evidence does not identify the approved source and build")
+
+                  if tag is None:
+                      check_tag(api("/git/refs", "POST", {"ref": "refs/tags/" + TAG, "sha": SOURCE}))
+                  notes = (
+                      "Standalone Windows x64 public edition based on the complete revised LexiB rules document.\n\n"
+                      "- Restricts implicit Greek ωι / ῳ to the word ending.\n"
+                      "- Shows κκ, ττ, μμ, νν, ππ, λλ, ρρ and σσ and preserves contextual nasal γ.\n"
+                      "- Includes the revised reference information, including Thompson (2024).\n\n"
+                      "Download the EXE below. The public LSJ, Morpheus and Hesychius data are embedded; "
+                      "the application runs offline.\n\n"
+                      "This executable reuses the successful verified build. Go tests, static checks, "
+                      "the real-dictionary API gate and SVG export checks passed. "
+                      "It was cross-compiled for Windows; native Windows execution was not performed.\n\n"
+                      "Source: [" + SOURCE[:12] + "](https://github.com/" + REPO + "/commit/" + SOURCE + ").\n"
+                      "SHA-256: " + SHA + "."
+                  )
+                  release = api("/releases", "POST", {
+                      "tag_name": TAG, "target_commitish": SOURCE,
+                      "name": "LexiB 1.6.7 — English Public Edition",
+                      "body": notes, "draft": True, "prerelease": False,
+                      "generate_release_notes": False,
+                  })
+                  check(release["draft"] and release["tag_name"] == TAG, "Draft creation returned an unexpected release")
+                  asset = api("/releases/" + str(release["id"]) + "/assets?name=" + urllib.parse.quote(NAME),
+                              "POST", exe.read_bytes(), upload=True)
+                  asset = api("/releases/assets/" + str(asset["id"]))
+                  check(asset["name"] == NAME and asset["state"] == "uploaded" and asset["size"] == SIZE,
+                        "Uploaded asset metadata mismatch; draft remains unpublished")
+                  if asset.get("digest"):
+                      check(asset["digest"] == "sha256:" + SHA, "Uploaded asset checksum mismatch; draft remains unpublished")
+                  else:
+                      verified = temporary / "uploaded.exe"
+                      download("/releases/assets/" + str(asset["id"]), verified)
+                      check(verified.stat().st_size == SIZE and hashlib.sha256(verified.read_bytes()).hexdigest() == SHA,
+                            "Uploaded asset verification failed; draft remains unpublished")
+                  check_tag(api("/git/ref/tags/" + TAG))
+                  published = api("/releases/" + str(release["id"]), "PATCH", {"draft": False})
+                  check(not published["draft"] and published["tag_name"] == TAG, "Release publication was not confirmed")
+                  release_url, exe_url = published["html_url"], asset["browser_download_url"]
+                  with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+                      output.write("release_url=" + release_url + "\nexecutable_url=" + exe_url + "\n")
+                  with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                      summary.write("Published [LexiB 1.6.7](" + release_url + ").\n\n"
+                                    "[" + NAME + "](" + exe_url + ")\n")
+                  print("Release: " + release_url)
+                  print("Executable: " + exe_url)
+
+          try:
+              publish()
+          except urllib.error.HTTPError as error:
+              raise SystemExit("GitHub request failed with HTTP " + str(error.code) + "; inspect release state before retrying")
+          except urllib.error.URLError:
+              raise SystemExit("Network request failed; inspect release state before retrying")
+          except RuntimeError as error:
+              raise SystemExit(str(error))
+          PY
