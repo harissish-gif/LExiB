@@ -1,0 +1,259 @@
+name: Build LexiB 1.6.7 delivery artifacts
+
+on:
+  push:
+    branches:
+      - build/lexib-1.6.7-delivery-20261222
+    paths:
+      - .github/workflows/delivery-build.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lexib-1.6.7-delivery-20261222
+  cancel-in-progress: false
+
+env:
+  SOURCE_COMMIT: 0e516a7d0f922b8f7deef299381adb24d8d6f116cf3e4520a246a7e342a9fa81
+  SOURCE_DOCUMENT_SHA256: ee336d88c72ca2a394781db18d4b5dca0683ce07ae9526dc4b44b6e508064c47
+  PREVIOUS_EXE_SHA256: e5aeeab4390ac536ace1a4e48e8bf71e5faf20bd3bdff07e7e02023d197ad8ee
+  EXPECTED_EXE_SHA256: 616492a233845ca8d201eeb65a9ca2747e92fcf25917dbee588b87040396ffbe
+  GOTOOLCHAIN: local
+  GOFLAGS: ''
+  CGO_ENABLED: '0'
+  GOAMD64: v1
+
+jobs:
+  build:
+    if: github.repository == 'harissish-gif/LExiB' && github.ref == 'refs/heads/build/lexib-1.6.7-delivery-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: source
+    steps:
+      - name: Check out the exact existing application source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1; supports this repository's Git object format
+        with:
+          ref: 0e516a7d0f922b8f7deef299381adb24d8d6f116cf3e4520a246a7e342a9fa81
+          path: source
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Select the original Go compiler
+        uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5 # v5.5.0
+        with:
+          go-version: '1.23.2'
+          cache: false
+
+      - name: Verify the source identity and create output directories
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/dist/verification" "$RUNNER_TEMP/lexib-delivery"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path.cwd()
+          actual = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          if actual != os.environ["SOURCE_COMMIT"]:
+              raise SystemExit("Application source commit mismatch")
+          if subprocess.check_output(["go", "env", "GOVERSION"], text=True).strip() != "go1.23.2":
+              raise SystemExit("The original Go 1.23.2 compiler is required")
+          specification = json.loads((root / "docs/specification-1.6.7.json").read_text())
+          if specification["sha256"] != os.environ["SOURCE_DOCUMENT_SHA256"]:
+              raise SystemExit("The committed specification identifies a different Word revision")
+          report = {
+              "application": "LexiB",
+              "version": "1.6.7-en-public",
+              "sourceCommit": actual,
+              "sourceDocumentSHA256": specification["sha256"],
+              "goVersion": subprocess.check_output(["go", "version"], text=True).strip(),
+              "nodeVersion": subprocess.check_output(["node", "--version"], text=True).strip(),
+              "sourcePinnedIndependentlyOfWorkflowBranch": True,
+              "historicalReportsModified": False,
+          }
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "dist/verification"
+          (output / "build-environment.json").write_text(json.dumps(report, indent=2) + "\n")
+          PY
+
+      - name: Recover the verified public dictionary packages
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            --output "$RUNNER_TEMP/lexib-delivery/LexiB-1.6.6-English.exe" \
+            "https://github.com/harissish-gif/LExiB/releases/download/v1.6.6/LexiB-1.6.6-English.exe"
+          python3 - <<'PY'
+          import hashlib, os, pathlib
+          path = pathlib.Path(os.environ["RUNNER_TEMP"]) / "lexib-delivery/LexiB-1.6.6-English.exe"
+          if path.stat().st_size != 40259584:
+              raise SystemExit("Published 1.6.6 executable size mismatch")
+          if hashlib.sha256(path.read_bytes()).hexdigest() != os.environ["PREVIOUS_EXE_SHA256"]:
+              raise SystemExit("Published 1.6.6 executable checksum mismatch")
+          PY
+          python3 tools/extract_local_data.py "$RUNNER_TEMP/lexib-delivery/LexiB-1.6.6-English.exe" --output data
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          root = pathlib.Path.cwd()
+          manifest = json.loads((root / "docs/build-inputs-1.6.7.json").read_text())
+          for item in manifest["inputs"]:
+              path = root / item["path"]
+              data = path.read_bytes()
+              if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
+                  raise SystemExit("Build input differs from the verified revision: " + item["path"])
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "dist/verification"
+          (output / "build-input-check.json").write_text(json.dumps({
+              "status": "passed",
+              "sourceCommit": os.environ["SOURCE_COMMIT"],
+              "checkedInputs": len(manifest["inputs"]),
+              "manifest": "docs/build-inputs-1.6.7.json",
+          }, indent=2) + "\n")
+          PY
+
+      - name: Run the existing unit and static checks
+        run: |
+          set -euo pipefail
+          go test ./... -count=1 -json | tee "$GITHUB_WORKSPACE/dist/verification/go-test.jsonl"
+          go vet ./... 2>&1 | tee "$GITHUB_WORKSPACE/dist/verification/go-vet.txt"
+          node --check web/app.js 2>&1 | tee "$GITHUB_WORKSPACE/dist/verification/javascript-syntax.txt"
+
+      - name: Build the host executable for runtime verification
+        run: |
+          set -euo pipefail
+          go build -tags bundleddata -buildvcs=false -trimpath \
+            -ldflags '-s -w' \
+            -o "$RUNNER_TEMP/lexib-delivery/lexib-linux" .
+
+      - name: Run the existing real-dictionary API gate
+        run: |
+          set -euo pipefail
+          python3 tools/verify_167_api.py \
+            --binary "$RUNNER_TEMP/lexib-delivery/lexib-linux" \
+            --report "$GITHUB_WORKSPACE/dist/verification/api-verification-delivery.json" \
+            --fixtures "$RUNNER_TEMP/lexib-delivery/fixtures"
+
+      - name: Verify diagram rendering and SVG export
+        run: |
+          set -euo pipefail
+          node tools/verify_167_diagrams.js \
+            --fixtures "$RUNNER_TEMP/lexib-delivery/fixtures" \
+            --output "$GITHUB_WORKSPACE/dist/verification/diagrams"
+
+      - name: Reproduce the standalone Windows executable
+        env:
+          GOOS: windows
+          GOARCH: amd64
+        run: |
+          set -euo pipefail
+          go build -tags bundleddata -buildvcs=false -trimpath \
+            -ldflags '-s -w -H windowsgui' \
+            -o "$GITHUB_WORKSPACE/dist/LexiB-1.6.7-English.exe" .
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "dist"
+          exe = output / "LexiB-1.6.7-English.exe"
+          digest = hashlib.sha256(exe.read_bytes()).hexdigest()
+          if exe.stat().st_size != 40272896 or digest != os.environ["EXPECTED_EXE_SHA256"]:
+              raise SystemExit("Rebuilt EXE differs from the committed verified executable")
+          (output / "verification/windows-build.json").write_text(json.dumps({
+              "status": "passed",
+              "sourceCommit": os.environ["SOURCE_COMMIT"],
+              "file": exe.name,
+              "bytes": exe.stat().st_size,
+              "sha256": digest,
+              "matchesCommittedVerifiedBinary": True,
+              "target": "windows/amd64",
+              "compiler": "go1.23.2",
+              "nativeWindowsExecution": False,
+          }, indent=2) + "\n")
+          PY
+
+      - name: Package the Windows distribution with the repository tool
+        run: |
+          set -euo pipefail
+          python3 tools/package_windows.py \
+            --exe "$GITHUB_WORKSPACE/dist/LexiB-1.6.7-English.exe" \
+            --output "$GITHUB_WORKSPACE/dist/LexiB-Windows-1.6.7.zip" \
+            | tee "$GITHUB_WORKSPACE/dist/verification/windows-package.json"
+          python3 tools/extract_local_data.py \
+            "$GITHUB_WORKSPACE/dist/LexiB-1.6.7-English.exe" \
+            --output "$RUNNER_TEMP/lexib-delivery/roundtrip-data"
+          python3 - <<'PY'
+          import os, pathlib
+          source = pathlib.Path("data")
+          recovered = pathlib.Path(os.environ["RUNNER_TEMP"]) / "lexib-delivery/roundtrip-data"
+          for path in recovered.iterdir():
+              if path.read_bytes() != (source / path.name).read_bytes():
+                  raise SystemExit("Public-data roundtrip mismatch: " + path.name)
+          PY
+
+      - name: Record fresh delivery verification and checksums
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD --
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "dist"
+          evidence = output / "verification"
+          api = json.loads((evidence / "api-verification-delivery.json").read_text())
+          diagrams = json.loads((evidence / "diagrams/verification.json").read_text())
+          windows = json.loads((evidence / "windows-build.json").read_text())
+          names = ["LexiB-1.6.7-English.exe", "LexiB-Windows-1.6.7.zip"]
+          files = [{"file": name, "bytes": (output / name).stat().st_size,
+                    "sha256": hashlib.sha256((output / name).read_bytes()).hexdigest()} for name in names]
+          report = {
+              "application": "LexiB",
+              "version": "1.6.7-en-public",
+              "status": "passed",
+              "verifiedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "sourceCommit": os.environ["SOURCE_COMMIT"],
+              "sourceDocumentSHA256": os.environ["SOURCE_DOCUMENT_SHA256"],
+              "workflowRunId": os.environ["GITHUB_RUN_ID"],
+              "workflowRunAttempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "unitTests": "passed; see go-test.jsonl",
+              "goVet": "passed",
+              "javascriptSyntax": "passed",
+              "realDictionaryAPI": {
+                  "report": "api-verification-delivery.json",
+                  "assertions": api.get("assertions"),
+                  "apiRequests": api.get("apiRequests"),
+                  "baselineComparisonRepeated": False,
+              },
+              "diagrams": {
+                  "status": diagrams["status"],
+                  "cases": len(diagrams["cases"]),
+                  "pngRendering": diagrams["pngRendering"],
+                  "report": "diagrams/verification.json",
+              },
+              "windows": windows,
+              "publicDataRoundtrip": "passed",
+              "nativeWindowsExecution": False,
+              "historicalVerificationReportsPreserved": True,
+              "files": files,
+          }
+          (evidence / "delivery-build.json").write_text(json.dumps(report, indent=2) + "\n")
+          (output / "SHA256SUMS").write_text("".join(item["sha256"] + "  " + item["file"] + "\n" for item in files))
+          PY
+
+      - name: Retain verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lexib-1.6.7-delivery-verification
+          path: dist/verification/
+          if-no-files-found: warn
+          compression-level: 6
+          retention-days: 7
+
+      - name: Upload the verified Windows executable and package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: lexib-1.6.7-delivery
+          path: |
+            dist/LexiB-1.6.7-English.exe
+            dist/LexiB-Windows-1.6.7.zip
+            dist/SHA256SUMS
+            dist/verification/delivery-build.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
