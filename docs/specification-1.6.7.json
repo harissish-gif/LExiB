@@ -1,0 +1,98 @@
+{
+  "authoritativeDocument": "LexiB_Complete 1.6.6(2).docx",
+  "sha256": "ee336d88c72ca2a394781db18d4b5dca0683ce07ae9526dc4b44b6e508064c47",
+  "comparedWith": "Published repository LexiB_Complete 1.6.6.docx",
+  "phoneticValueColumnChanged": false,
+  "greekCorrespondenceAdditions": {
+    "o": {
+      "values": [
+        "ωι"
+      ],
+      "condition": "only at the end of the word"
+    },
+    "k": {
+      "values": [
+        "κκ"
+      ]
+    },
+    "t": {
+      "values": [
+        "ττ"
+      ]
+    },
+    "m": {
+      "values": [
+        "μμ"
+      ]
+    },
+    "n": {
+      "values": [
+        "νν"
+      ]
+    },
+    "p": {
+      "values": [
+        "ππ"
+      ]
+    },
+    "r": {
+      "values": [
+        "λλ",
+        "ρρ"
+      ]
+    },
+    "s": {
+      "values": [
+        "σσ"
+      ]
+    }
+  },
+  "yellowHighlightedContent": [
+    "ου",
+    "ωι (στο τέλος της λέξης)",
+    "κκ",
+    "ττ",
+    "μμ",
+    "/ŋ/",
+    "νν",
+    "γ",
+    "ππ",
+    "λλ, ρρ",
+    "σσ"
+  ],
+  "alreadyPresentDespiteHighlight": [
+    "ου",
+    "/ŋ/",
+    "γ"
+  ],
+  "unhighlightedChanges": [
+    "Opening release URL v1.6.5 changes to v1.6.6.",
+    "Post-table diphthong disclaimer is removed.",
+    "Section 5 relocates the existing plenary-spelling sentence without changing its condition.",
+    "Section 5 labels vᵦ as a dummy vowel in the schematic.",
+    "Bibliography adds Thompson RU 2024, The Mycenaean Language, The new documents in Mycenaean Greek, 1:232–54."
+  ],
+  "newHInsertionRulePresent": false,
+  "provisionalAttachmentOneSuperseded": true,
+  "noLexicalPrepositionList": true,
+  "userClarifiedAdditionsNotPrepositions": true,
+  "imagesByteIdenticalToPublishedDocument": 4,
+  "trackedInsertions": 0,
+  "trackedDeletions": 0,
+  "comments": 0,
+  "textboxes": 0,
+  "mathObjects": 0,
+  "nonemptyFootnotes": 0,
+  "nonemptyEndnotes": 0,
+  "headerAndFooterTextUnchanged": true,
+  "algorithmStepsChanged": false,
+  "implementedSteps": [
+    1,
+    2,
+    3
+  ],
+  "unimplementedFutureSteps": [
+    4,
+    5
+  ]
+}

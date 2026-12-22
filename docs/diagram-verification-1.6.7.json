@@ -1,0 +1,139 @@
+{
+  "version": "1.6.7",
+  "sourceSHA256": "aa70b32b1ad871507f9d0a17cfef545b814b92405cfac131dfbf945715009195",
+  "status": "passed",
+  "apiFixtureCount": 15,
+  "cases": [
+    {
+      "name": "pa-ta",
+      "term": "pa-ta",
+      "insertedPosition": 0,
+      "width": 1187,
+      "height": 405,
+      "slots": 7,
+      "greekRows": 4,
+      "svgSHA256": "f49d7c6b39689545e44399df5dff6a012010428f0d7130f5bf2fab16b536ef4b",
+      "pngRendered": true
+    },
+    {
+      "name": "ko-ro",
+      "term": "ko-ro",
+      "insertedPosition": 0,
+      "width": 1156.2,
+      "height": 429,
+      "slots": 7,
+      "greekRows": 4,
+      "svgSHA256": "9364d38bb3a35294a663af11b9c966488e161ee6f9f193b510db80c626648fb6",
+      "pngRendered": true
+    },
+    {
+      "name": "a-na-ka",
+      "term": "a-na-ka",
+      "insertedPosition": 0,
+      "width": 1387,
+      "height": 405,
+      "slots": 8,
+      "greekRows": 5,
+      "svgSHA256": "97669985cb70f31dc673b5edd2c83299e8eb4101aecb4a13be0455ff353f5cf0",
+      "pngRendered": true
+    },
+    {
+      "name": "i-ja",
+      "term": "i-ja",
+      "insertedPosition": 0,
+      "width": 881,
+      "height": 378,
+      "slots": 5,
+      "greekRows": 2,
+      "svgSHA256": "4232b6a8470a9a05d8dc0751017ca193e418713911fa365bcbfbcd22978ad6dd",
+      "pngRendered": true
+    },
+    {
+      "name": "a-ja",
+      "term": "a-ja",
+      "insertedPosition": 0,
+      "width": 947,
+      "height": 378,
+      "slots": 5,
+      "greekRows": 2,
+      "svgSHA256": "6216d7a63063b8f66a79a5b6695f5a6125c53c463c95b723b9a52b12eca07c17",
+      "pngRendered": true
+    },
+    {
+      "name": "a-ko-ro",
+      "term": "a-ko-ro",
+      "insertedPosition": 0,
+      "width": 1345.2,
+      "height": 429,
+      "slots": 8,
+      "greekRows": 5,
+      "svgSHA256": "aa01fc32a4c729f614283b69da9547341c0a9f1c4a5fe12ce471738245d71720",
+      "pngRendered": true
+    },
+    {
+      "name": "o",
+      "term": "o",
+      "insertedPosition": 0,
+      "width": 386.2,
+      "height": 402,
+      "slots": 2,
+      "greekRows": 1,
+      "svgSHA256": "2a58ed2df5abe0ed22408893caa0d7745d76783a60cbd04e1311a599b065b517",
+      "pngRendered": true
+    },
+    {
+      "name": "po",
+      "term": "po",
+      "insertedPosition": 0,
+      "width": 694.2,
+      "height": 402,
+      "slots": 4,
+      "greekRows": 2,
+      "svgSHA256": "d790e3414b2826c4833fcef08ebeb254ef4616558bfe541b73f2038311b10d13",
+      "pngRendered": true
+    },
+    {
+      "name": "qo",
+      "term": "qo",
+      "insertedPosition": 0,
+      "width": 745.15,
+      "height": 402,
+      "slots": 4,
+      "greekRows": 2,
+      "svgSHA256": "76babe68f256f2b54e28b8729d649f5499b3acea56e4ff427883723120d81ddd",
+      "pngRendered": true
+    },
+    {
+      "name": "inserted-sign",
+      "term": "a-ko",
+      "insertedPosition": 2,
+      "width": 883.2,
+      "height": 402,
+      "slots": 5,
+      "greekRows": 3,
+      "svgSHA256": "c7e66775f3030bbccd670f489199cb326f781f0baa4aeb1932a957945f638e35",
+      "pngRendered": true
+    },
+    {
+      "name": "wrapping-and-escaping",
+      "term": "o <tag> & \"quote\"",
+      "insertedPosition": 0,
+      "width": 442.29999999999995,
+      "height": 448,
+      "slots": 2,
+      "greekRows": 1,
+      "svgSHA256": "31163a4cacf3a95ade3c38d91a967b92e73bd0a3ceef28b042f47a921544a37b",
+      "pngRendered": true
+    }
+  ],
+  "checks": [
+    "displayed SVG equals exported SVG",
+    "Greek rows in SVG and accessible text",
+    "box and text-line geometry",
+    "final omega-i metadata and condition",
+    "word-final omega-i condition is visible text in SVG export",
+    "missing-sign highlight scope",
+    "XML escaping and long Greek rows"
+  ],
+  "pngRendering": "sharp"
+}

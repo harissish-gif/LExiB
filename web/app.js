@@ -38,63 +38,63 @@
     "title": "V and CV signs and auxiliary vowels",
     "text": "Hyphens separate written syllabograms, not necessarily spoken syllables. A written vowel may be auxiliary only when the rules for the cluster permit it.",
     "example": "ko-no-so → /knōsos/ · ti-ri-po → /tripos/.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 and §3, rules 1–2."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 and §3, rules 1–2."
   },
   {
     "id": "2",
     "title": "Vowel quantity, accent and successive identical vowels",
     "text": "Quantity and accent are not systematically marked. Two successive identical vowels may be written once, but are not equated with a long vowel. The revised table permits α or η as the Greek equivalent of long ā.",
     "example": "ko-to-no-ko / ko-to-no-o-ko · ā → α or η.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 phonetic table and §4 supplementary conventions."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 phonetic table and §4 supplementary conventions."
   },
   {
     "id": "3",
     "title": "Consonant values and Greek equivalents",
-    "text": "The k/g/kh, p/b/ph and t/th series and the separate d series are retained. The r series represents r or l. The q series is treated as a single labiovelar: velar reflexes next to u or before j, dental reflexes before e/i and labial reflexes elsewhere, with the Aeolic option before e. Stem boundaries are not inferred automatically. The z series includes z, kj, gj, dj, kʷj, gʷj and the Greek equivalents κι, γι, χι, δι, πι, βι, φι in the table; these are interpretative alternatives, not an established set of historical equivalences.",
+    "text": "The k/g/kh, p/b/ph and t/th series and the separate d series are retained. The r series represents r or l. The q series is treated as a single labiovelar: velar reflexes next to u or before j, dental reflexes before e/i and labial reflexes elsewhere, with the Aeolic option before e. Stem boundaries are not inferred automatically. The z series includes z, kj, gj, dj, kʷj, gʷj and the Greek equivalents κι, γι, χι, δι, πι, βι, φι in the table; these are interpretative alternatives, not an established set of historical equivalences. The revised table explicitly lists κκ, ττ, μμ, νν, ππ, λλ, ρρ and σσ among the Greek spellings. The n series includes /n, ŋ/; nasal γ is recognized before γ, κ, χ or ξ. This does not equate every γ with ν. The m series represents /m/, with Greek μ or μμ.",
     "example": "q → κ/γ/χ, τ/δ/θ or π/β/φ, depending on context. Geminate consonants are written like single consonants.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 phonetic table and the q/z notes."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 phonetic table and the q/z notes."
   },
   {
     "id": "4",
     "title": "Diphthongs with second element i or u",
-    "text": "Ordinary a-quality signs permit a, ā or ai; ordinary e-quality signs permit e, ē or ei. They do not generate au or eu from a single ordinary sign. The dedicated a₄ (au) sign retains au, explicitly written vowel sequences remain available, and o-quality signs retain o, ō, oi or ou. These are possible readings; they do not imply that every diphthong has a one-sign spelling. Diphthongs are distinguished from explicit hiatus marked by diaeresis.",
-    "example": "ko-to-na / ko-to-i-na → /ktoinā/ · a₃ = ai, a₄ = au.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 phonetic table, a/e/o/a₃/a₄, and the diphthong note."
+    "text": "Ordinary a-quality signs permit a, ā or ai; ordinary e-quality signs permit e, ē or ei. They do not generate au or eu from a single ordinary sign. The dedicated a₄ (au) sign retains au, explicitly written vowel sequences remain available, and o-quality signs retain o, ō, oi or ou. Diphthongs are distinguished from explicit hiatus marked by diaeresis. Greek ωι (also written ῳ) is permitted from one o-quality sign only at the end of the complete word, with no following unwritten final consonant. Within a word, the i of ωι must be represented explicitly, including the existing contextual j → ι rule where applicable; diaeresis still marks hiatus.",
+    "example": "ko-to-na / ko-to-i-na → /ktoinā/ · a₃ = ai, a₄ = au. Final o → ωι / ῳ.",
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 phonetic table, a/e/o/a₃/a₄, and the diphthong note."
   },
   {
     "id": "5",
     "title": "Glides w and j",
     "text": "Greek comparison uses w → ϝ or ∅, and the revised rule j → ∅ after i, j → ι after any other vowel. Graphic transitions, consonantal w and the single labiovelar q remain distinct. The i in z sequences is not deleted as j.",
     "example": "w → ϝ / ∅ · j → ∅ after i / ι after another vowel · CwV → CV-wV or Cu-wV.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 w/j/z, §3 rule 4 and §4 supplementary conventions."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 w/j/z, §3 rule 4 and §4 supplementary conventions."
   },
   {
     "id": "6",
     "title": "Final consonants and final stop plus s",
     "text": "The wholly unwritten final position Y permits ∅, r, n, s, ns, ks, ps or kʷs. Each listed cluster is one terminal alternative; kʷ is a labiovelar, not k plus a w glide. A separate spelling retains a final stop k, p or kʷ and omits s, with an auxiliary written vowel matching the preceding actual vowel in quality. This vowel condition belongs to the written-stop spelling, not to the wholly unwritten Y alternatives.",
     "example": "wa-na-ka → /wanaks/ · to-ra-ka or to-ra → /thōraks/.",
-    "reference": "LexiB_Complete 1.6.6.docx, §3 rule 5 and §5 formal model."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §3 rule 5 and §5 formal model."
   },
   {
     "id": "7",
     "title": "Clusters and choice of auxiliary vowel",
     "text": "Orthographic strength follows the hierarchy stop > fricative > nasal > glide > liquid. Full spelling applies when the first consonant has equal or greater strength than the second; otherwise partial spelling applies, subject to the special cases. Full spelling of mn, wr, sm, nw, sw is retained. The auxiliary vowel usually copies the next real vowel; u is also permitted before w. Optional initial S = ∅/s applies only before p, b, pʰ, t, d, tʰ, k, g, kʰ, kʷ, gʷ, kʷʰ. It does not establish a certain reading. Auxiliary i before j is not an independent exception.",
     "example": "a-mi-ni-so → /amnīsos/ · wi-ri-no → /wrīnos/ · ko-wo → /korwos/ · do-wo / du-wo / dwo.",
-    "reference": "LexiB_Complete 1.6.6.docx, §3 consonant clusters and §5 formal model."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §3 consonant clusters and §5 formal model. The source bibliography also includes Thompson (2024), pp. 232–254."
   },
   {
     "id": "8",
     "title": "Special and additional signs",
     "text": "Special signs retain indivisible values: a₂ → ha with Greek ἁ or α, a₃ → ai, a₄ → au, ra₂ → rra/lla, ro₂ → rro/llo, ra₃ → rai/lai and pu₂ → phu. The revised values override older alternatives for those signs.",
     "example": "ra₂ → /rra, lla/ · ro₂ → /rro, llo/ · pu₂ → /phu/.",
-    "reference": "LexiB_Complete 1.6.6.docx, §2 special signs and §3 rule 4."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §2 special signs and §3 rule 4."
   },
   {
     "id": "9",
     "title": "Clitics and written word boundaries",
     "text": "Enclitics may be written together with the preceding word and proclitics with the following word. The clitic segmentation option is retained. Each proposed segmentation remains a hypothesis to be tested.",
     "example": "Attachment of -qe to a preceding word; the complete written word is retained.",
-    "reference": "LexiB_Complete 1.6.6.docx, §4 supplementary conventions."
+    "reference": "LexiB_Complete 1.6.6(2).docx, §4 supplementary conventions."
   }
 ];
 
@@ -675,7 +675,7 @@
 
   function diagramDescription(diagram, term) {
     const slots = asArray(diagram.slots);
-    const slotText = slots.map((slot) => stringValue(slot.label) + ': ' + (asArray(slot.values).map(stringValue).join(', ') || 'no established value') + (slot.optional ? ' (optional)' : '') + (slot.note ? '. ' + stringValue(slot.note) : '')).join('; ');
+    const slotText = slots.map((slot) => stringValue(slot.label) + ': ' + (asArray(slot.values).map(stringValue).join(', ') || 'no established value') + (slot.optional ? ' (optional)' : '') + (asArray(slot.greek).length ? '. Greek: ' + asArray(slot.greek).map(stringValue).join(', ') : '') + (slot.note ? '. ' + stringValue(slot.note) : '')).join('; ');
     const groupText = asArray(diagram.groups).map((group) => stringValue(group.label) + ': positions ' + (Number(group.start) + 1) + '–' + (Number(group.end) + 1)).join('; ');
     return ['Diagram for ' + term,slotText,groupText,...asArray(diagram.notes).map(textOf)].filter(Boolean).join('. ');
   }
@@ -688,12 +688,14 @@
     const layout = slots.map((slot) => {
       const lines = wrapDiagramValues(slot.values);
       if (slot.auxiliary) lines.push("vᵦ → ∅ *");
-      const longest = Math.max(...lines.map((line) => [...line].length), 1);
+      const greekLines = asArray(slot.greek).length ? wrapDiagramValues(slot.greek, 18) : [];
+      const longest = Math.max(...lines.map((line) => [...line].length), ...greekLines.map((line) => [...line].length * .85), 1);
       const width = Math.min(290, Math.max(142, longest * 11 + 34, [...stringValue(slot.label)].length * 27 + 28));
-      const result = {slot, lines, width, x:cursor}; cursor += width + gap; return result;
+      const contentHeight = 110 + lines.length * 27 + (greekLines.length ? 32 + greekLines.length * 23 : 0);
+      const result = {slot, lines, greekLines, contentHeight, width, x:cursor}; cursor += width + gap; return result;
     });
     const width = cursor - gap + margin;
-    const boxHeight = Math.max(158, 110 + Math.max(...layout.map((item) => item.lines.length)) * 27);
+    const boxHeight = Math.max(158, ...layout.map((item) => item.contentHeight));
     const lanes = [];
     const groups = asArray(diagram.groups).filter((group) => Number.isInteger(group.start) && Number.isInteger(group.end) && group.start >= 0 && group.end >= group.start && group.end < slots.length).map((group) => {
       const left = layout[group.start].x, right = layout[group.end].x + layout[group.end].width;
@@ -704,26 +706,29 @@
     });
     const optionalLabels = slots.filter((slot) => slot.optional).map((slot) => stringValue(slot.label)).filter(Boolean);
     const caption = [optionalLabels.length ? "S / X / Y: conditional options" : "", slots.some(slot => slot.auxiliary) ? "* vᵦ: auxiliary only when permitted by rule" : ""].filter(Boolean).join(" · ");
+    const captionLines = [caption, slots.some(slot => asArray(slot.greek).includes('ωι')) ? 'ωι: word-final only; Y = ∅.' : ''].filter(Boolean);
     const captionY = top + boxHeight + (lanes.length ? lanes.length * 64 + 36 : 35);
-    const height = captionY + (caption ? 28 : 0);
+    const height = captionY + captionLines.length * 24 + 8;
     const title = 'Phonetic positions — ' + term;
     const text = (x, y, value, size, maximum, weight = '400', fill = '#243431') => {
       const estimate = [...stringValue(value)].length * size * .62;
       const fit = maximum && estimate > maximum ? ' textLength="' + maximum + '" lengthAdjust="spacingAndGlyphs"' : '';
       return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + size + '" font-weight="' + weight + '" fill="' + fill + '"' + fit + '>' + escapeXML(value) + '</text>';
     };
-    const boxes = layout.map(({slot,lines,width:boxWidth,x}) => {
+    const boxes = layout.map(({slot,lines,greekLines,width:boxWidth,x}) => {
       const fill = slot.inserted ? '#fcf0ce' : slot.kind === 'unknown' ? '#f3eee6' : '#eff0f2';
       const stroke = slot.inserted ? '#b58c40' : slot.kind === 'unknown' ? '#b5a68e' : '#9da7af';
       const rulesText = asArray(slot.rules).map((rule) => 'rule ' + ruleNumber(rule)).join(', ');
-      const tooltip = [slot.inserted ? 'Inserted written sign' : '',slot.label,asArray(slot.values).map(stringValue).join(', '),slot.note,rulesText].filter(Boolean).join(' — ');
-      return '<g><title>' + escapeXML(tooltip) + '</title><rect x="' + x + '" y="' + top + '" width="' + boxWidth + '" height="' + boxHeight + '" rx="17" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' + text(x + boxWidth / 2,top + 59,slot.label,40,boxWidth - 24,'700','#111713') + lines.map((line,lineIndex) => text(x + boxWidth / 2,top + 115 + lineIndex * 27,line,23,boxWidth - 24)).join('') + '</g>';
+      const tooltip = [slot.inserted ? 'Inserted written sign' : '',slot.label,asArray(slot.values).map(stringValue).join(', '),greekLines.length ? 'Greek: ' + asArray(slot.greek).map(stringValue).join(', ') : '',slot.note,rulesText].filter(Boolean).join(' — ');
+      const greekY = top + 115 + lines.length * 27 + 8;
+      const greek = greekLines.length ? text(x + boxWidth / 2,greekY,'Greek',14,boxWidth - 24,'600','#52605b') + greekLines.map((line,index) => text(x + boxWidth / 2,greekY + 25 + index * 23,line,20,boxWidth - 24,'400','#344d42')).join('') : '';
+      return '<g><title>' + escapeXML(tooltip) + '</title><rect x="' + x + '" y="' + top + '" width="' + boxWidth + '" height="' + boxHeight + '" rx="17" fill="' + fill + '" stroke="' + stroke + '" stroke-width="2.5"/>' + text(x + boxWidth / 2,top + 59,slot.label,40,boxWidth - 24,'700','#111713') + lines.map((line,lineIndex) => text(x + boxWidth / 2,top + 115 + lineIndex * 27,line,23,boxWidth - 24)).join('') + greek + '</g>';
     }).join('');
     const brackets = groups.map((group) => {
       const y = top + boxHeight + 20 + group.lane * 64;
       return '<path d="M ' + group.left + ' ' + y + ' v 17 H ' + group.right + ' v -17" fill="none" stroke="' + (group.inserted ? '#b58c40' : '#677784') + '" stroke-width="2.5"/>' + text((group.left + group.right) / 2,y + 48,(group.inserted ? '+ ' : '') + group.label,27,group.right - group.left,'650',group.inserted ? '#7a5826' : '#172a25');
     }).join('');
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-labelledby="' + escapeXML(id) + '-title ' + escapeXML(id) + '-desc" font-family="Segoe UI, Arial, sans-serif"><title id="' + escapeXML(id) + '-title">' + escapeXML(title) + '</title><desc id="' + escapeXML(id) + '-desc">' + escapeXML(diagramDescription(diagram,term)) + '</desc><rect width="' + width + '" height="' + height + '" fill="#fffefa"/>' + text(width / 2,33,title,22,width - margin * 2,'650','#243431') + boxes + brackets + (caption ? text(width / 2,captionY,caption,16,width - margin * 2,'400','#52605b') : '') + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-labelledby="' + escapeXML(id) + '-title ' + escapeXML(id) + '-desc" font-family="Segoe UI, Arial, sans-serif"><title id="' + escapeXML(id) + '-title">' + escapeXML(title) + '</title><desc id="' + escapeXML(id) + '-desc">' + escapeXML(diagramDescription(diagram,term)) + '</desc><rect width="' + width + '" height="' + height + '" fill="#fffefa"/>' + text(width / 2,33,title,22,width - margin * 2,'650','#243431') + boxes + brackets + captionLines.map((line,index) => text(width / 2,captionY + index * 24,line,16,width - margin * 2,'400','#52605b')).join('') + '</svg>';
   }
 
   function renderDiagram(diagram, term, path,insertedPosition = 0) {
@@ -737,7 +742,10 @@
     const svg = buildDiagramSVG(diagram,term,id);
     state.diagramExports.set(path,{svg,term});
     const flag = (diagram.status === 'experimental' ? '<span class="badge experimental">Hypothetical values</span>' : diagram.status === 'blocked' ? '<span class="badge experimental">Incomplete phonetic analysis</span>' : '') + (insertedGroup ? '<span class="badge inserted-diagram-badge">Insertion ' + escapeHTML(insertedGroup.label) + ' · position ' + insertedPosition + '</span>' : '');
-    const equivalent = slots.map((slot) => '<li><strong>' + escapeHTML(slot.label) + '</strong> — ' + escapeHTML(asArray(slot.values).map(stringValue).join(', ') || 'no established value') + (slot.optional ? ' <span class="muted">(optional)</span>' : '') + (slot.auxiliary ? ' <span class="muted">(possible auxiliary vᵦ)</span>' : '') + (slot.note ? '<span class="diagram-slot-note">' + escapeHTML(slot.note) + '</span>' : '') + (asArray(slot.rules).length ? '<div class="rule-tags">' + asArray(slot.rules).map(ruleTag).join('') + '</div>' : '') + '</li>').join('');
+    const equivalent = slots.map((slot) => {
+      const greek = asArray(slot.greek).length ? '<span class="diagram-slot-greek">Greek: ' + escapeHTML(asArray(slot.greek).map(stringValue).join(', ')) + '</span>' : '';
+      return '<li><strong>' + escapeHTML(slot.label) + '</strong> — ' + escapeHTML(asArray(slot.values).map(stringValue).join(', ') || 'no established value') + (slot.optional ? ' <span class="muted">(optional)</span>' : '') + (slot.auxiliary ? ' <span class="muted">(possible auxiliary vᵦ)</span>' : '') + greek + (slot.note ? '<span class="diagram-slot-note">' + escapeHTML(slot.note) + '</span>' : '') + (asArray(slot.rules).length ? '<div class="rule-tags">' + asArray(slot.rules).map(ruleTag).join('') + '</div>' : '') + '</li>';
+    }).join('');
     return '<figure class="phonetic-diagram"><div class="diagram-heading"><h5>Phonetic position diagram</h5><div>' + flag + '<button type="button" class="button secondary compact" data-export-diagram="' + escapeHTML(path) + '" aria-label="Save diagram ' + escapeHTML(term) + ' as SVG">SVG ↓</button></div></div><div class="diagram-scroll' + (slots.length >= 6 && slots.length <= 7 ? ' compact-diagram' : '') + '" tabindex="0" role="region" aria-label="Diagram ' + escapeHTML(term) + '· horizontal scrolling when needed">' + svg + '</div><figcaption>' + (notes.length ? '<ul class="diagram-notes">' + notes.map((note) => '<li>' + escapeHTML(note) + '</li>').join('') + '</ul>' : '') + '<details class="diagram-description"><summary>Text description of positions and groups</summary><ol>' + equivalent + '</ol>' + (asArray(diagram.groups).length ? '<p>Groups: ' + asArray(diagram.groups).map((group) => escapeHTML(group.label) + ' (positions ' + escapeHTML(Number(group.start) + 1) + '–' + escapeHTML(Number(group.end) + 1) + ')').join(' · ') + '</p>' : '') + '</details></figcaption></figure>';
   }
 

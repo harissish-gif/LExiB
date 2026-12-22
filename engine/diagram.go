@@ -19,6 +19,7 @@ type DiagramSlot struct {
 	Label     string   `json:"label"`
 	Kind      string   `json:"kind"`
 	Values    []string `json:"values"`
+	Greek     []string `json:"greek,omitempty"`
 	Optional  bool     `json:"optional"`
 	Auxiliary bool     `json:"auxiliary,omitempty"`
 	Note      string   `json:"note,omitempty"`
@@ -89,7 +90,7 @@ func buildDiagram(tokens []Sign, experimental bool) Diagram {
 			})
 		} else if c, v, ok := tokenCV(sign.Label); ok && sign.Category != "unknown" {
 			values := diagramConsonantValues(c)
-			cs := DiagramSlot{Label: strings.ToUpper(string(c)), Kind: "consonant", Values: values, Rules: []string{"1", "3"}, Note: sign.Note}
+			cs := DiagramSlot{Label: strings.ToUpper(string(c)), Kind: "consonant", Values: values, Greek: consonantGreekEquivalents(c), Rules: []string{"1", "3"}, Note: sign.Note}
 			if c == 'w' {
 				cs.Values = append(cs.Values, "∅")
 				cs.Optional = true
@@ -127,13 +128,16 @@ func buildDiagram(tokens []Sign, experimental bool) Diagram {
 
 			d.Slots = append(d.Slots, cs)
 			vs := diagramVowel(v)
+			applyFinalVowelGreek(&vs, v, i == len(tokens)-1 && omitted == 0)
 			if diagramAuxiliary(phones, i, v) {
 				vs.Auxiliary = true
 				vs.Note += " Possible vᵦ: written but silent, only if the cluster rule is satisfied."
 			}
 			d.Slots = append(d.Slots, vs)
 		} else if len(sign.Label) == 1 && vowel(sign.Label[0]) != 0 && sign.Category != "unknown" {
-			d.Slots = append(d.Slots, diagramVowel(sign.Label[0]))
+			vs := diagramVowel(sign.Label[0])
+			applyFinalVowelGreek(&vs, sign.Label[0], i == len(tokens)-1 && omitted == 0)
+			d.Slots = append(d.Slots, vs)
 		} else {
 			values := []string{}
 			for _, phone := range phones[i] {
@@ -161,6 +165,7 @@ func buildDiagram(tokens []Sign, experimental bool) Diagram {
 		"Summary of options, not an exhaustive reconstruction list. Options are not freely combined; each candidate word is checked against the rules.",
 		"∅ = absence. Quantity and accent are not marked. The 1.6.6 table permits ai/ei/oi and ou in ordinary a/e/o signs. au requires its dedicated au/a₄ sign or an explicitly written sequence; eu requires an explicitly written sequence. ā can correspond to Greek η.",
 		"Auxiliary vowels may be silent only in permitted clusters with the appropriate vowel (rules 6–7). vᵦ → ∅ indicates only a possible auxiliary vowel: copy the following real vowel, u before w, or copy the preceding vowel in final stop+s. h and special values are checked separately.",
+		"The Greek row shows the supplied alphabetic correspondences, separately from phonetic values. The listed geminates κκ, ττ, μμ, νν, ππ, λλ, ρρ and σσ remain subject to the same spelling checks. Nasal γ corresponds to /ŋ/ only before γ, κ, χ or ξ. Final ωι (also ῳ) requires Y = ∅; the i of internal ωι must be represented explicitly (by i or a licensed written j), not omitted.",
 	)
 	if d.Status == "blocked" && omitted == 0 {
 		d.Notes = append(d.Notes, "The term contains an unresolved sign. The diagram retains known parts but is not a complete phonetic reconstruction.")
@@ -281,8 +286,15 @@ func diagramVowel(v byte) DiagramSlot {
 		rules = append(rules, "4")
 	}
 	return DiagramSlot{
-		Label: strings.ToUpper(string(v)), Kind: "vowel", Values: values, Rules: rules,
+		Label: strings.ToUpper(string(v)), Kind: "vowel", Values: values, Greek: vowelGreekEquivalents(v), Rules: rules,
 		Note: "Quantity and accent are not marked. ā of A may correspond to Greek η. Diphthongs are distinguished from hiatus. Any auxiliary vowel is checked separately under rules 6–7.",
+	}
+}
+
+func applyFinalVowelGreek(slot *DiagramSlot, v byte, wordFinal bool) {
+	if v == 'o' && wordFinal {
+		slot.Greek = append(slot.Greek, "ωι")
+		slot.Note += " Greek ωι (also ῳ) is allowed only at the word end, with Y = ∅ and a pronounced vowel."
 	}
 }
 

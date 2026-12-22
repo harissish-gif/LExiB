@@ -1,18 +1,18 @@
 # LexiB — English Public Edition
 
-**Version 1.6.6-en-public · © 2026 Haralampos V. Harissis**
+**Version 1.6.7-en-public · © 2026 Haralampos V. Harissis**
 
 An offline, rule-based research tool for exploring Greek lexical readings of Linear B spellings. A Go backend serves a local HTML/CSS/JavaScript interface on a loopback address. No account, external API or live language model is required for analysis.
 
-This release applies the phonetic table and spelling rules in the supplied **LexiB_Complete 1.6.6.docx** to the 1.6.5 English public baseline. Ordinary a/e-quality signs no longer generate single-sign au/eu alternatives. The wholly unwritten final position Y now also permits ks, ps and kʷs. Dedicated a₄ (au), explicit vowel sequences and o → ou are retained. LexiB branding, the public dictionary datasets and the existing three-step workflow remain in place. See [the release notes and source provenance](docs/release-1.6.6.md).
+This release applies the complete revised **LexiB_Complete 1.6.6(2).docx** to the 1.6.6 English public edition, including highlighted and unhighlighted additions. It restricts implicit Greek **ωι / ῳ** to the end of the word and makes the listed Greek double consonants and contextual nasal γ visible in diagrams and rule help. The earlier **ου** correspondence remains available. LexiB retains its public dictionary datasets and three-step workflow. See [the changes and source provenance](docs/release-1.6.7.md).
 
-Release files: `LexiB-1.6.6-English.exe` (standalone Windows x64 application) and `LexiB-Source-1.6.6-English.zip` (source code, with the top-level folder `LexiB/`).
+Release files: `LexiB-1.6.7-English.exe` (standalone Windows x64 application), `LexiB-Windows-1.6.7.zip` (the same application with notices and instructions), and `LexiB-Source-1.6.7-English.zip` (source code, with the top-level folder `LexiB/`).
 
 ## Features
 
 - Input Linear B Unicode characters, numerical sign identifiers (e.g. `*37-*53-*11`), or transliteration (e.g. `ti-ri-po`). Analyze multiple words in one input.
 - Three stages: sign recognition and transliteration; phonetic hypotheses and per-word diagrams; comparison with Ancient Greek dictionary forms, grouped by lemma.
-- The updated phonetic inventory is used for generation, lexical comparison, sign displays, diagrams and counters. The terminal Y alternatives are **∅, r, n, s, ns, ks, ps, kʷs**; each final cluster is one alternative. The written-final-stop rule separately retains its auxiliary-vowel condition. See [the rule summary](docs/rules.md).
+- The revised source table is reflected in lexical comparison, sign displays, diagrams and counters. Diagrams show phonetic values and their Greek correspondences separately. Explicit spellings include **κκ, ττ, μμ, νν, ππ, λλ, ρρ, σσ**, with nasal **γ** recognized in its velar context. Greek **ωι / ῳ** from one o-quality sign is restricted to the complete word ending; medial ωι requires explicit notation of i, including a licensed contextual j → ι reading. The terminal Y alternatives are **∅, r, n, s, ns, ks, ps, kʷs**; each final cluster is one alternative. The written-final-stop rule separately retains its auxiliary-vowel condition. See [the rule summary](docs/rules.md).
 - The existing initial/glide rules are retained: optional unwritten /s/ only before **p, b, pʰ, t, d, tʰ, k, g, kʰ, kʷ, gʷ, kʷʰ**; contextual **j → ∅ after i, j → ι after another vowel**.
 - Orthographic-strength hierarchy, conditional auxiliary vowels, special signs, final consonants, diphthongs, and optional clitic segmentation. Experimental values are labelled and opt-in.
 - LSJ, precomputed Morpheus analyses (from Diogenes), and Hesychius; LSJ takes precedence over duplicate Hesychius headwords. Exact form/lemma duplicates are merged; distinct homonyms and alternative morphology are retained.
@@ -52,13 +52,13 @@ On Windows, run `build-windows.cmd` (or from Linux/macOS, `sh build.sh` for the 
 
 ### Reuse data from a verified executable
 
-If you have the exact 1.6.6 standalone public release or one of the supported 1.6.5 executables, extract only the four openly licensed dictionary and POS packages:
+If you have a verified standalone public executable registered in the manifest (including 1.6.7, 1.6.6 and supported 1.6.5 builds), extract only the four openly licensed dictionary and POS packages:
 
 ```sh
-python tools/extract_local_data.py path/to/LexiB-1.6.6-English.exe
+python tools/extract_local_data.py path/to/LexiB-1.6.7-English.exe
 ```
 
-The extraction tool verifies the executable and every extracted data block against the SHA-256 manifest. The exact 1.6.6 executable is registered in `tools/local_data_manifest.json`; recognized 1.6.5 executables provide the same four dictionary packages. The proprietary PDF and its indices are never needed.
+The extraction tool verifies the executable and every extracted data block against the SHA-256 manifest. The exact 1.6.7 executable is registered in `tools/local_data_manifest.json`; recognized 1.6.6 and 1.6.5 executables provide the same four dictionary packages. The proprietary PDF and its indices are never needed.
 
 ### Build the standalone Windows public edition
 
@@ -68,7 +68,7 @@ Prepare the four dictionary data files as described above. The source archive in
 $env:GOOS = 'windows'
 $env:GOARCH = 'amd64'
 $env:CGO_ENABLED = '0'
-go build -tags bundleddata -buildvcs=false -trimpath -ldflags '-s -w -H windowsgui' -o LexiB-1.6.6-English.exe .
+go build -tags bundleddata -buildvcs=false -trimpath -ldflags '-s -w -H windowsgui' -o LexiB-1.6.7-English.exe .
 ```
 
 The `bundleddata` build embeds only the open dictionary packages. The ordinary build uses local data. The application includes the license notices and source provenance under Rules & sources. The public server does not load or serve Beekes data.
@@ -86,7 +86,7 @@ The `bundleddata` build embeds only the open dictionary packages. The ordinary b
 
 The inherited reports in `docs/public-verification.json`, `docs/lexib-verification.json` and `docs/linguistic-regression.json` describe earlier 1.6.5 builds. They are retained as historical evidence and must not be presented as 1.6.6 test results. The 1.6.6 rule changes can alter candidate counts, matches and restoration results; old screenshot totals and old lexical counts are not acceptance targets for the revised inventory.
 
-The earlier public build's ten real-dictionary cases matched its recorded baseline counts. The renamed LexiB 1.6.5 build also verified dictionary loading, branding, license and font endpoints, the removed Reference documents card, and the pa-ta, a-ko-ro and o-ka baseline counts. Those builds were cross-compiled and were not natively executed on Windows. Their full unit-suite pass was not claimed. Current verification must be tied to the 1.6.6 executable and source revision.
+The earlier public build's ten real-dictionary cases matched its recorded baseline counts. The renamed LexiB 1.6.5 build also verified dictionary loading, branding, license and font endpoints, the removed Reference documents card, and the pa-ta, a-ko-ro and o-ka baseline counts. Those builds were cross-compiled and were not natively executed on Windows. Their full unit-suite pass was not claimed. The reports in this historical section concern 1.6.6. Current verification is tied to the 1.6.7 executable and source revision in [the new release notes](docs/release-1.6.7.md).
 
 This is experimental research software, not an authoritative translation service. A compatible result establishes compatibility with the implemented model, not its historical correctness.
 
@@ -94,7 +94,7 @@ This is experimental research software, not an authoritative translation service
 
 Place the contents inside the source archive's `LexiB/` folder at the repository root, preserving subdirectories and dotfiles. `go.mod` belongs at the root, application engine files in `engine/`, browser assets in `web/`, and CI in `.github/workflows/`. Do not flatten these directories when uploading. The recovered public 1.6.5 repository required this layout repair before the 1.6.6 changes; the [release notes](docs/release-1.6.6.md) record its origin.
 
-## Verification of 1.6.6
+## Historical verification of 1.6.6
 
 The new Windows x64 GUI executable was cross-compiled with Go 1.23.2. All four public dictionary packages remain byte-identical to 1.6.5, and extraction from the new EXE was checked against the manifest. Native Windows execution was not available; runtime checks used the corresponding Linux build.
 
@@ -109,6 +109,10 @@ python tools/verify_166_api.py --binary /path/to/lexib --report verification.jso
 ```
 
 Use the optional `--baseline /path/to/lexib-1.6.5` for the old/new comparison. This verifier does not call the superseded 1.5.x linguistic expectations in the inherited historical verification utility.
+
+## Verification of 1.6.7
+
+See [the version-specific release notes](docs/release-1.6.7.md) for the authoritative document identity, changed behavior and the completed verification results. The source Word still bears the 1.6.6 title; the application increment is 1.6.7. The earlier Word at the repository root is historical. The new specification is recorded by filename and SHA-256 in the release notes.
 
 ## License and publication
 

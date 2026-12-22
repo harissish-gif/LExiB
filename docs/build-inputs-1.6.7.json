@@ -1,0 +1,256 @@
+{
+  "application": "LexiB",
+  "version": "1.6.7-en-public",
+  "compiler": "Go1.23.2",
+  "target": "windows/amd64",
+  "GOAMD64": "v1",
+  "CGO_ENABLED": "0",
+  "flags": [
+    "-tags=bundleddata",
+    "-buildvcs=false",
+    "-trimpath",
+    "-ldflags=-s -w -H windowsgui"
+  ],
+  "inputs": [
+    {
+      "path": "analysis_cache.go",
+      "bytes": 2167,
+      "sha256": "30af79dc598e574b1c4cc0b44aee155f09474bc4dbe3aa1b97511daf51e0196d"
+    },
+    {
+      "path": "data/hesychius.json.gz",
+      "bytes": 4377874,
+      "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4"
+    },
+    {
+      "path": "data/lexicon.json.gz",
+      "bytes": 28378990,
+      "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a"
+    },
+    {
+      "path": "data/lsj-pos.json.gz",
+      "bytes": 327682,
+      "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9"
+    },
+    {
+      "path": "data/morpheus-pos.json.gz",
+      "bytes": 443521,
+      "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab"
+    },
+    {
+      "path": "engine/correspondences.go",
+      "bytes": 1377,
+      "sha256": "e88c41d784a6958d03839ca1c53dcf076aa800b6486976879f698abc36536aad"
+    },
+    {
+      "path": "engine/diagram.go",
+      "bytes": 12632,
+      "sha256": "29653b5b1aad0bb3cc8d547b027a8f55ec0a2dcd39e3e0ed274b5e9a6fc5b703"
+    },
+    {
+      "path": "engine/dictionaries.go",
+      "bytes": 9486,
+      "sha256": "f93ed84981dbc3a3240a4d2a9f2e1d58eeed6d13eda15dda3cc68cdbf926f6f0"
+    },
+    {
+      "path": "engine/engine.go",
+      "bytes": 32704,
+      "sha256": "ffc949e3431fe07d4b27ac44f9279c6b9a092612212c28f5092a6faf21626fc4"
+    },
+    {
+      "path": "engine/examples.go",
+      "bytes": 5176,
+      "sha256": "cbb6fba8af87a12a9c2bae8e90132255bf18b4e79070bddbd53b212a46bcac70"
+    },
+    {
+      "path": "engine/greek.go",
+      "bytes": 13134,
+      "sha256": "2f5c5cba7b4163faeba4bb462072a82126771b02a7327dfcb074d12923ef43d0"
+    },
+    {
+      "path": "engine/lemma_beekes.go",
+      "bytes": 19261,
+      "sha256": "076c71903a28cb3603aa4d24643ca8c54139ec63c7cf26677013108b0ef94d32"
+    },
+    {
+      "path": "engine/lemmas.go",
+      "bytes": 5854,
+      "sha256": "a960339fc7a26fb203058da976579633e70bf8b6d7befeb3364b04feed2a7f91"
+    },
+    {
+      "path": "engine/lexical_corrections.go",
+      "bytes": 2271,
+      "sha256": "08259eba49cedeca7ee3469f05fef524966979b707493483035b5d2a7b2b6e93"
+    },
+    {
+      "path": "engine/lsj_priority.go",
+      "bytes": 1816,
+      "sha256": "085c61d012be5043ee5d7bab2c53c625d0c4afc45490a24e5f711ebd2a1f8f8c"
+    },
+    {
+      "path": "engine/morphology_review.go",
+      "bytes": 5178,
+      "sha256": "28b57999762e05c8e743b593c54e0db32c56599493ddb087b24c83c07c33c458"
+    },
+    {
+      "path": "engine/parts_of_speech.go",
+      "bytes": 9283,
+      "sha256": "5f1eabafa49a2eda1c873261bcc55148fa34183fcf8d4f4c25d840670de63c95"
+    },
+    {
+      "path": "engine/recovery.go",
+      "bytes": 19512,
+      "sha256": "a1ec256dd73e5f9d0455f8a968ab610414157ce469dcbd5620e5af39445aeb5b"
+    },
+    {
+      "path": "engine/signs.go",
+      "bytes": 22302,
+      "sha256": "43af9f0fdd845f97042b77c306615e020cab4d5c8c8c33c3b9cc8633b4496618"
+    },
+    {
+      "path": "engine/spelling.go",
+      "bytes": 28655,
+      "sha256": "4f793eb93adc32952591683930e74721724ac3744bdcc1610eb733b392822300"
+    },
+    {
+      "path": "engine/statistics.go",
+      "bytes": 2678,
+      "sha256": "cbe8bbf2271c3656252a55ca6b32faab555ac9982205f6529fbaea392527f3be"
+    },
+    {
+      "path": "go.mod",
+      "bytes": 26,
+      "sha256": "7f6412bc65b763e6b56a4542653ca76cd9d73534a62043de8a115effa35d2087"
+    },
+    {
+      "path": "platform_other.go",
+      "bytes": 400,
+      "sha256": "6c8b70cb557ee4368b90cf70d46762503d80bdd7d1490c79dc9fd93505da1fe0"
+    },
+    {
+      "path": "platform_windows.go",
+      "bytes": 1243,
+      "sha256": "70c247b08816cbd69f9f234f64f3cced2c5d648ede6e2c5acc61bef5d4b9b1ad"
+    },
+    {
+      "path": "runtime_data.go",
+      "bytes": 883,
+      "sha256": "325231a42b29108f274eaf57fe3689e09d0af429b922a77e1af46c1f6ddc8810"
+    },
+    {
+      "path": "runtime_data_embedded.go",
+      "bytes": 349,
+      "sha256": "1b81d7f96951bbfc964d9f0952cc01fb3a606e577455cc76bc0de5fe773fc9f7"
+    },
+    {
+      "path": "runtime_data_external.go",
+      "bytes": 103,
+      "sha256": "ffcc48c09ce0d12637b2957567f0cf2f50893726403f49c08382e33c1c7580ae"
+    },
+    {
+      "path": "server.go",
+      "bytes": 11397,
+      "sha256": "214f9d7aba36f2c7fa978aa27c38cd9019057ccafa5163c2d8af87228c551966"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 124110,
+      "sha256": "aa70b32b1ad871507f9d0a17cfef545b814b92405cfac131dfbf945715009195"
+    },
+    {
+      "path": "web/fonts/NotoSansLinearB-Regular.ttf",
+      "bytes": 135716,
+      "sha256": "c69e7a80ad643b7f05fea03bf4102a659489b045533f6ac5539c3600c98fdb06"
+    },
+    {
+      "path": "web/icon.svg",
+      "bytes": 306,
+      "sha256": "7a00722267b74ff9d5143698802f7faebb3c8fc8a992ad80b213cd50547e7981"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 14718,
+      "sha256": "b1ed70176edfbf63450364a63ef8050d92bb90c81b5f1eaf48e7beab7a0a7fa5"
+    },
+    {
+      "path": "web/licenses/CC-BY-SA-3.0-US.txt",
+      "bytes": 21311,
+      "sha256": "b4eb61b28197c1d29630dbbad291837c09aadf99a3b2a628804f514a4b6b0164"
+    },
+    {
+      "path": "web/licenses/Diogenes-GPL-3.0.txt",
+      "bytes": 32760,
+      "sha256": "aa4569982995c7bf2840314a087e918c945340a8f557e84fb572ddaa73355940"
+    },
+    {
+      "path": "web/licenses/Diogenes-prebuilt-README.md",
+      "bytes": 237,
+      "sha256": "1093d1b4722a2535738a8b5785b0c92885125b7448e2db7d7928a1c2e5bed9ec"
+    },
+    {
+      "path": "web/licenses/Go-BSD-LICENSE.txt",
+      "bytes": 1453,
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+    },
+    {
+      "path": "web/licenses/HESYCHIUS-NOTICE.txt",
+      "bytes": 2606,
+      "sha256": "499998cd5a2e9e62a37979d361ef9f6604e10acc3ba847cfa0b4740fff674ceb"
+    },
+    {
+      "path": "web/licenses/LICENSE.txt",
+      "bytes": 1288,
+      "sha256": "c5012f84bb533ef6280a27f376ff8b96f9395292a09110b980456a0d098e5d2a"
+    },
+    {
+      "path": "web/licenses/LSJ-CC-BY-SA-4.0.md",
+      "bytes": 18625,
+      "sha256": "ccf0e8ce183761bf82700126cc45a4e907b2cede024e65e3fef5c2338b9b7063"
+    },
+    {
+      "path": "web/licenses/Morpheus-README.md",
+      "bytes": 1150,
+      "sha256": "5c5342e0a67e1a1f9480eacf8d636df67544e2a019bec9688605cf74e1285fc0"
+    },
+    {
+      "path": "web/licenses/NotoSansLinearB-OFL.txt",
+      "bytes": 4384,
+      "sha256": "bc7112fdaa4a03fd869deca0d0454cd34fa575663a194cec9578da5489f713b3"
+    },
+    {
+      "path": "web/licenses/README.md",
+      "bytes": 10987,
+      "sha256": "125383e5ccd6a62d2fa8f2aaa4a5acbc48595951c43b440df9944e0ec7f88be8"
+    },
+    {
+      "path": "web/licenses/hesychius-provenance.json",
+      "bytes": 24824,
+      "sha256": "ae927efc2f59d8661e49bd545b41bfa431f8bc6e30e988d79a661a0535f4d616"
+    },
+    {
+      "path": "web/licenses/index.html",
+      "bytes": 1655,
+      "sha256": "46e8f200b0ec0e888a8dd5b1f677958e1029d98f4253b7550f29e3267a867da6"
+    },
+    {
+      "path": "web/licenses/lsj-pos-provenance.json",
+      "bytes": 12647,
+      "sha256": "fed4102591c35ba406389a646fb714d6a0805443168d2a235e788b0768bb0bb4"
+    },
+    {
+      "path": "web/licenses/morpheus-pos-provenance.json",
+      "bytes": 23512,
+      "sha256": "858eddbe59ef9c19c85d1405282de47518274ecd3eee3b27810bf4066e0ac2c1"
+    },
+    {
+      "path": "web/licenses/provenance.json",
+      "bytes": 7182,
+      "sha256": "520f6afca4b74cd9ef0a4f61b8eef1b9aad4380d636d0a37ef1a8340055b98f5"
+    },
+    {
+      "path": "web/styles.css",
+      "bytes": 56200,
+      "sha256": "770a1ccd1be0c668ea6b067dfd4bdcc207623b1530c51ee326067e2662426143"
+    }
+  ]
+}

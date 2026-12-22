@@ -33,7 +33,7 @@ import (
 //go:embed web
 var bundled embed.FS
 
-const version = "1.6.6-en-public"
+const version = "1.6.7-en-public"
 
 func main() {
 	if err := run(); err != nil {

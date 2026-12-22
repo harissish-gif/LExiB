@@ -1,0 +1,115 @@
+{
+  "application": "LexiB",
+  "version": "1.6.7-en-public",
+  "date": "2026-12-22",
+  "passed": true,
+  "specification": {
+    "filename": "LexiB_Complete 1.6.6(2).docx",
+    "sha256": "ee336d88c72ca2a394781db18d4b5dca0683ce07ae9526dc4b44b6e508064c47",
+    "scope": "Full paragraphs, tables, highlighted and unhighlighted changes; image equality and hidden-content inspection"
+  },
+  "windowsBinary": {
+    "file": "LexiB-1.6.7-English.exe",
+    "bytes": 40272896,
+    "sha256": "616492a233845ca8d201eeb65a9ca2747e92fcf25917dbee588b87040396ffbe",
+    "format": "PE32+",
+    "architecture": "AMD64",
+    "machine": "0x8664",
+    "optionalHeaderMagic": "0x20b",
+    "subsystem": "Windows GUI",
+    "subsystemCode": 2,
+    "sections": 8,
+    "goVersion": "go1.23.2",
+    "buildInfo": [
+      "\tpath\tlinearb",
+      "\tmod\tlinearb\t(devel)\t",
+      "\tbuild\t-buildmode=exe",
+      "\tbuild\t-compiler=gc",
+      "\tbuild\t-tags=bundleddata",
+      "\tbuild\t-trimpath=true",
+      "\tbuild\tCGO_ENABLED=0",
+      "\tbuild\tGOARCH=amd64",
+      "\tbuild\tGOOS=windows",
+      "\tbuild\tGOAMD64=v1"
+    ],
+    "versionStringPresent": "1.6.7-en-public",
+    "publicBlocks": [
+      {
+        "name": "lexicon.json.gz",
+        "offset": 9381504,
+        "bytes": 28378990,
+        "sha256": "1afc05b8c8e9809d179f0b822567e75fdca4f5208065707b21d9a058c49db07a",
+        "private": false
+      },
+      {
+        "name": "lsj-pos.json.gz",
+        "offset": 4232352,
+        "bytes": 327682,
+        "sha256": "3327c26c3e74784736294023184fdb2dd4e1110f105fa027f7cd0022ce306cb9",
+        "private": false
+      },
+      {
+        "name": "morpheus-pos.json.gz",
+        "offset": 4560064,
+        "bytes": 443521,
+        "sha256": "b0b434e30e7fe3cf489e5e75ba69022ce763d90db5eff3b08e067b28e6bcaeab",
+        "private": false
+      },
+      {
+        "name": "hesychius.json.gz",
+        "offset": 5003616,
+        "bytes": 4377874,
+        "sha256": "381dca48d49dd92a9c26d2cba5ee426392174f9257c4f46d1f7bdc9528d20fa4",
+        "private": false
+      }
+    ],
+    "allBlocksUnique": true,
+    "previousManifestRecordsPreserved": 5,
+    "manifestRecordAdded": true,
+    "roundtripExtraction": {
+      "success": true,
+      "verifiedFiles": 4
+    },
+    "privateBlocksRegistered": 0,
+    "privateBlocksExtracted": 0,
+    "nativeWindowsExecution": false
+  },
+  "unitTests": {
+    "status": "passed",
+    "command": "go test ./... -count=1",
+    "newTopLevelTests": 5,
+    "optionalPrivateCorpusTest": "skipped; corpus excluded"
+  },
+  "staticChecks": {
+    "goVet": "passed",
+    "javascriptSyntax": "passed",
+    "gitDiffWhitespace": "passed"
+  },
+  "api": {
+    "status": "passed",
+    "report": "api-verification-1.6.7.json",
+    "sha256": "d067a1e52e83674bb018c6932c7b873490e4ad23e2ac8999e1ffa3b99fe59e21",
+    "hostBinarySha256": "6eebb29591451d6d96587250a41d25856d8c72ba0514b9155e918178fbcd9c07",
+    "assertions": 43729,
+    "apiRequests": 184,
+    "baselineComparisons": 26,
+    "standardSignsTestedPerGap": 73,
+    "gapBatches": 2,
+    "retainedLexicalFieldsUnchanged": true
+  },
+  "diagrams": {
+    "status": "passed",
+    "report": "diagram-verification-1.6.7.json",
+    "sha256": "8c7f7e497ed3c77d23ad95044971989998306024f0afd2e4a1f2c87fe07eec6e",
+    "cases": 11,
+    "svgExportMatchesDisplayed": true,
+    "pngsRendered": 11,
+    "visibleFinalOmegaICondition": true,
+    "visualReview": "No clipping or overlap found in inspected diagrams"
+  },
+  "buildInputs": {
+    "file": "build-inputs-1.6.7.json",
+    "sha256": "e898b4c69d83bbf466b7b9a9a063e8002ed11bc74ae3468dd1e59756bfc4dabc"
+  },
+  "nativeWindowsExecution": false
+}

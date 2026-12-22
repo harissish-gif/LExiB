@@ -137,15 +137,20 @@ func endVowel(s string) byte {
 	return 0
 }
 
-// The 1.6.6 table retains unwritten i in ai/ei/oi, but permits unwritten
-// diphthongal u only in ou. Dedicated au/a4 and explicitly written a-u/e-u
-// sequences are handled by their own sign-consuming transitions.
+// The supplied revised table retains unwritten i in ai/ei/oi, but permits
+// unwritten diphthongal u only in ou. Its additional Greek equivalent ωι
+// (also written ῳ) is explicitly word-final: it cannot precede even an
+// unwritten Y consonant. Explicitly written i remains available internally.
+// Dedicated au/a4 and explicit a-u/e-u have their own sign-consuming paths.
 func omittedDiphthongElement(p string, i int) bool {
 	if i <= 0 || i >= len(p) {
 		return false
 	}
 	switch p[i] {
 	case 'i', 'I':
+		if p[i-1] == 'O' {
+			return i == len(p)-1
+		}
 		return strings.ContainsRune("aeo", rune(vowel(p[i-1])))
 	case 'u', 'U':
 		return vowel(p[i-1]) == 'o'
@@ -153,9 +158,13 @@ func omittedDiphthongElement(p string, i int) bool {
 	return false
 }
 
-func diphthongOmissionRule(c byte) Rule {
+func diphthongOmissionRule(p string, i int) Rule {
+	if i > 0 && p[i-1] == 'O' && i == len(p)-1 {
+		return rule("4", "The revised table permits Greek ωι (also ῳ) only at the end of the word. Its i may be unwritten only with Y = ∅.")
+	}
+	c := p[i]
 	if c == 'u' || c == 'U' {
-		return rule("4", "The second /u/ of /ou/ may be unwritten under the 1.6.6 table; /au/ and /eu/ require explicit notation.")
+		return rule("4", "The second /u/ of /ou/ may be unwritten under the supplied table; /au/ and /eu/ require explicit notation.")
 	}
 	return rule("4", "The second /i/ of a diphthong may be omitted.")
 }
@@ -653,7 +662,7 @@ func matchTokens(raw string, labels []string, experimental bool) ([]Rule, float6
 				try(len(p), j, cost, rule("6", "Final /"+displayPhonemes(p[i:])+"/ is one wholly unwritten Y element under the 1.6.6 scheme."))
 			}
 			if omittedDiphthongElement(p, i) {
-				try(i+1, j, 4, diphthongOmissionRule(p[i]))
+				try(i+1, j, 4, diphthongOmissionRule(p, i))
 			}
 			memo[st] = best
 			return best
@@ -700,7 +709,7 @@ func matchTokens(raw string, labels []string, experimental bool) ([]Rule, float6
 			try(i+1, j, 4, rule("3", "A geminate consonant is written like a single consonant."))
 		}
 		if omittedDiphthongElement(p, i) {
-			try(i+1, j, 4, diphthongOmissionRule(c))
+			try(i+1, j, 4, diphthongOmissionRule(p, i))
 		}
 		if i+1 < len(p) && omitBefore(c, p[i+1]) && (hasPreviousSound(p, i) || c == 's' && stop(p[i+1])) {
 			if !hasPreviousSound(p, i) {
